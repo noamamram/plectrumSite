@@ -264,6 +264,15 @@ export default function TechnologyPage() {
             }[language]}
             <b aria-hidden="true">→</b>
           </Link>
+          <Link className="text-link centered markets-link" href="/markets/gaming">
+            {{
+              en: "Explore other markets",
+              he: "לשווקים נוספים",
+              ar: "استكشف أسواقًا أخرى",
+              ru: "Другие рынки",
+            }[language]}
+            <b aria-hidden="true">→</b>
+          </Link>
         </div>
       </section>
     </SiteShell>

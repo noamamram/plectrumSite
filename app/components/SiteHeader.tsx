@@ -13,6 +13,7 @@ const labels = {
     prototypes: "Prototypes",
     company: "Company",
     partner: "Partner with us",
+    markets: "Other Markets",
     menu: "Open menu",
     closeMenu: "Close menu",
     language: "Select language",
@@ -24,6 +25,7 @@ const labels = {
     prototypes: "אבות טיפוס",
     company: "החברה",
     partner: "לשותפות איתנו",
+    markets: "שווקים נוספים",
     menu: "פתיחת תפריט",
     closeMenu: "סגירת תפריט",
     language: "בחירת שפה",
@@ -35,6 +37,7 @@ const labels = {
     prototypes: "النماذج الأولية",
     company: "الشركة",
     partner: "شاركنا",
+    markets: "أسواق أخرى",
     menu: "فتح القائمة",
     closeMenu: "إغلاق القائمة",
     language: "اختيار اللغة",
@@ -46,6 +49,7 @@ const labels = {
     prototypes: "Прототипы",
     company: "Компания",
     partner: "Партнёрство",
+    markets: "Другие рынки",
     menu: "Открыть меню",
     closeMenu: "Закрыть меню",
     language: "Выбрать язык",
@@ -201,6 +205,17 @@ export function SiteHeader() {
             </Link>
           );
         })}
+        <Link
+          className={pathname.startsWith("/markets") ? "nav-markets active" : "nav-markets"}
+          href="/markets/gaming"
+          aria-current={pathname.startsWith("/markets") ? "page" : undefined}
+          onClick={() => {
+            setOpen(false);
+            setLanguageOpen(false);
+          }}
+        >
+          {t.markets}
+        </Link>
         <Link
           className="mobile-partner-cta"
           href="/company#connect"

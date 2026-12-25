@@ -32,6 +32,18 @@ export const pageLabels: Record<string, Record<Language, string>> = {
     ar: "الشركة",
     ru: "Компания",
   },
+  "/markets": {
+    en: "Other Markets",
+    he: "שווקים נוספים",
+    ar: "أسواق أخرى",
+    ru: "Другие рынки",
+  },
+  "/markets/gaming": {
+    en: "Gaming & XR",
+    he: "גיימינג ו־XR",
+    ar: "الألعاب وXR",
+    ru: "Игры и XR",
+  },
 };
 
 const descriptions: Record<string, Record<Language, string>> = {
@@ -64,6 +76,18 @@ const descriptions: Record<string, Record<Language, string>> = {
     he: "Plectrum מחברת תוכנה, פרקטיקה קלינית ואבות טיפוס לבישים, ומפתחת את FABTIVE.",
     ar: "تجمع Plectrum بين البرمجيات والممارسة السريرية والنماذج القابلة للارتداء مع تطوير FABTIVE.",
     ru: "Plectrum объединяет ПО, клиническую практику и носимые прототипы, развивая FABTIVE.",
+  },
+  "/markets": {
+    en: "Beyond wellness: the markets Plectrum's programmable-touch platform can add to, starting with gaming and XR.",
+    he: "מעבר לרווחה: השווקים שפלטפורמת המגע הניתן לתכנות של Plectrum יכולה להוסיף להם, החל מגיימינג ו־XR.",
+    ar: "ما بعد الرفاهية: الأسواق التي يمكن لمنصة اللمس القابل للبرمجة من Plectrum أن تضيف إليها، بدءًا بالألعاب وXR.",
+    ru: "За пределами wellness: рынки для программируемого осязания Plectrum, начиная с игр и XR.",
+  },
+  "/markets/gaming": {
+    en: "Feel the game, not just see it. Plectrum brings programmable touch to gaming and XR. Reserve early access for $50, refundable if we do not go into production.",
+    he: "להרגיש את המשחק, לא רק לראות אותו. Plectrum מביאה מגע ניתן לתכנות לגיימינג ול־XR. שריון גישה מוקדמת ב־$50, בהחזר מלא אם לא נעבור לייצור.",
+    ar: "اشعر باللعبة، لا تكتفِ برؤيتها. احجز وصولًا مبكرًا مقابل 50$، قابلة للاسترداد إن لم ننتقل إلى الإنتاج.",
+    ru: "Почувствуйте игру. Ранний доступ за $50 с возвратом, если продукт не пойдёт в производство.",
   },
 };
 
