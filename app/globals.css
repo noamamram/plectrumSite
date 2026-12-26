@@ -2028,7 +2028,8 @@ html[dir="rtl"] .clinical-path-steps {
   text-transform: uppercase;
 }
 
-.prototype-copy h2 {
+.prototype-copy h2,
+.prototype-copy .prototype-name {
   margin: 14px 0 18px;
   font-size: clamp(36px, 4vw, 60px);
   letter-spacing: -0.04em;
@@ -4218,7 +4219,8 @@ html[dir="rtl"] .back-to-top {
     width: 100%;
   }
 
-  .prototype-copy h2 {
+  .prototype-copy h2,
+  .prototype-copy .prototype-name {
     font-size: 42px;
   }
 
@@ -4394,5 +4396,144 @@ html[dir="rtl"] .back-to-top {
 
   .clinical-hero-visual img {
     object-position: right top;
+  }
+}
+
+/* On mobile the hero images sit in the page flow, so the header offset must not push them down. */
+@media (max-width: 820px) {
+  .hero-products-visual,
+  .clinical-hero-media {
+    top: auto;
+  }
+}
+
+/* Header: "Partner with us" is the primary action (solid);
+   "Other Markets" is a discovery link (outlined pill with a live dot). */
+.header-cta {
+  border-color: var(--cyan-bright);
+  background: var(--cyan-bright);
+  color: var(--blue-deep);
+  box-shadow: 0 6px 20px rgba(24, 184, 242, 0.25);
+}
+
+.header-cta:hover {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--blue-deep);
+}
+
+.main-nav a.nav-markets {
+  gap: 9px;
+  border: 1px solid rgba(88, 215, 255, 0.45);
+  background: rgba(88, 215, 255, 0.06);
+  color: var(--white);
+}
+
+.main-nav a.nav-markets::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cyan-bright);
+  box-shadow: 0 0 0 0 rgba(88, 215, 255, 0.5);
+  animation: nav-markets-pulse 2.4s ease-out infinite;
+}
+
+.main-nav a.nav-markets:hover,
+.main-nav a.nav-markets.active {
+  border-color: var(--cyan-bright);
+  background: rgba(88, 215, 255, 0.14);
+  color: var(--white);
+  box-shadow: none;
+}
+
+@keyframes nav-markets-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(88, 215, 255, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(88, 215, 255, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a.nav-markets::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .main-nav a.mobile-partner-cta {
+    border-color: var(--cyan-bright);
+    background: var(--cyan-bright);
+    color: var(--blue-deep);
+  }
+
+  .main-nav a.mobile-partner-cta:hover,
+  .main-nav a.mobile-partner-cta:focus-visible {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--blue-deep);
+  }
+}
+
+/* Prototypes hero on wide screens: headline on one side, intro on the other, so no empty half. */
+@media (min-width: 1121px) {
+  .prototype-intro {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      "eyebrow eyebrow"
+      "title intro"
+      "title note";
+    column-gap: clamp(40px, 6vw, 110px);
+    align-items: end;
+  }
+
+  .prototype-intro > .eyebrow {
+    grid-area: eyebrow;
+  }
+
+  .prototype-intro h1 {
+    grid-area: title;
+    align-self: end;
+    font-size: clamp(52px, 5.4vw, 88px);
+  }
+
+  .prototype-intro > p:not(.eyebrow):not(.prototype-pilot-note) {
+    grid-area: intro;
+    margin-top: 0;
+    font-size: clamp(17px, 1.35vw, 21px);
+  }
+
+  .prototype-intro > .prototype-pilot-note {
+    grid-area: note;
+  }
+
+  .prototype-page {
+    min-height: 0;
+    padding-top: 140px;
+  }
+}
+
+/* Applications hero on mobile: a larger photo with the whole head visible, blended softly into the page. */
+@media (max-width: 820px) {
+  .clinical-hero-media {
+    aspect-ratio: 4 / 3;
+    max-height: min(56svh, 460px);
+    margin-top: 8px;
+  }
+
+  /* the photo's top edge cuts through the hair, so start it a little lower and fade it in */
+  .clinical-hero-visual {
+    inset: 9% 0 0;
+    height: auto;
+  }
+
+  .clinical-hero-media::before {
+    height: 24%;
+    background: linear-gradient(to bottom, var(--blue-deep) 38%, transparent 100%);
+  }
+
+  .clinical-hero-visual img {
+    object-position: 68% top;
   }
 }

@@ -51,7 +51,7 @@ const copy = {
         linkedin: "https://www.linkedin.com/in/gabriel-lev-har-9916573",
       },
       {
-        name: "Dr. Nino Rivka Eliahu ; Ph.D",
+        name: "Dr. Nino Rivka Eliahu, Ph.D",
         role: "Head of Materials",
         credential: "Over 25 years of experience",
         bio: "Deep-tech expertise in advanced materials and coatings. Brings extensive R&D experience in human-centric wearable technology, spanning polymerization, innovative coating methods, and industrial manufacturing scale-up.",
@@ -133,7 +133,7 @@ const copy = {
         linkedin: "https://www.linkedin.com/in/gabriel-lev-har-9916573",
       },
       {
-        name: "Dr. Nino Rivka Eliahu ; Ph.D",
+        name: "Dr. Nino Rivka Eliahu, Ph.D",
         role: "מובילת תחום חומרים",
         credential: "ניסיון של מעל ל- 25 שנה",
         bio: "מומחיות דיפ-טק בפיתוח חומרים וציפויים מתקדמים. בעלת ניסיון נרחב במחקר ופיתוח של טכנולוגיה לבישה, פולימריזציה, שיטות ציפוי חדשניות, והרחבת תהליכי ייצור לשלבים תעשייתיים.",
@@ -211,7 +211,7 @@ const copy = {
         linkedin: "https://www.linkedin.com/in/gabriel-lev-har-9916573",
       },
       {
-        name: "Dr. Nino Rivka Eliahu ; Ph.D",
+        name: "Dr. Nino Rivka Eliahu, Ph.D",
         role: "نائبة الرئيس للعلوم والمواد",
         credential: "PhD",
         bio: "خبيرة في تطوير المواد والطلاءات المتقدمة. تتمتع بخبرة واسعة في البحث والتطوير للأجهزة الطبية والبلمرة وطرق الطلاء المبتكرة، والتوسع الصناعي والتصنيع.",
@@ -289,7 +289,7 @@ const copy = {
         linkedin: "https://www.linkedin.com/in/gabriel-lev-har-9916573",
       },
       {
-        name: "Dr. Nino Rivka Eliahu ; Ph.D",
+        name: "Dr. Nino Rivka Eliahu, Ph.D",
         role: "VP по науке и материалам",
         credential: "PhD",
         bio: "Эксперт по передовым материалам и покрытиям. Обширный опыт R&D медицинских устройств, полимеризации, инновационных методов нанесения покрытий, масштабирования и производства.",

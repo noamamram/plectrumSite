@@ -18,7 +18,7 @@ const content = {
     thesisTitle: "The digital world can see and hear. Now it can also touch",
     thesisBody:
       "Unmonitored daily routines can easily lead to sensory overload. Plectrum turns everyday sensory support into an active, measurable experience that keeps routines calm and balanced.",
-    sense: "Smart Trackig",
+    sense: "Smart Tracking",
     senseBody:
       "Monitoring daily metrics to identify sensory stress early, translating feelings into clear data.",
     analyze: "Analysis & Personalization",
