@@ -456,7 +456,7 @@ export default function PrototypesPage() {
         </div>
         <aside className="prototype-copy" aria-live="polite">
           <span className="prototype-tag">{product.tag}</span>
-          <h2><bdi dir="ltr">{product.name}</bdi></h2>
+          <h3 className="prototype-name"><bdi dir="ltr">{product.name}</bdi></h3>
           <p className="prototype-body">{product.body}</p>
           <strong className="prototype-focus">{t.focus}</strong>
           <p className="prototype-use">{product.use}</p>

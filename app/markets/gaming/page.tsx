@@ -13,7 +13,11 @@ const RESERVE_URL = `mailto:gabriel@plectrum.biz?subject=${encodeURIComponent(
   "Plectrum Gaming | $50 early-access reservation",
 )}`;
 
-type Zone = "chest" | "shoulders" | "arms" | "hand";
+type Sensation = "ant" | "rain" | "heart" | "tap" | "hit" | "blast";
+
+/** Order of the sensations in the touch section, and how deep each one is (1 to 5). */
+const sensationKeys: Sensation[] = ["ant", "rain", "heart", "tap", "hit", "blast"];
+const sensationDepth: Record<Sensation, number> = { ant: 1, rain: 2, heart: 3, tap: 2, hit: 4, blast: 5 };
 
 const copy = {
   en: {
@@ -27,70 +31,96 @@ const copy = {
     ] as [string, boolean][],
     soon: "Soon",
     badge: "Early-access reservations now open",
-    kicker: "Wearable haptics for gaming and XR",
+    kicker: "Haptic wearables for gaming and XR",
     title: ["Feel the Game."],
     intro:
-      "Plectrum adds the missing sense to the games you play: real touch, delivered through a smart shirt and a pair of gloves, in sync with every moment on screen.",
+      "Games already look and sound real. Plectrum adds the sense they were missing: touch. A haptic shirt and haptic gloves let you feel every explosion, every hit and every hand on your shoulder, right where it happens.",
     reserve: "Reserve for $50",
     how: "See how it works",
     refundNote: "Fully refunded if we do not go into production",
     stats: [
-      ["$50", "Refundable early-access reservation"],
-      ["Shirt + Gloves", "Upper body and both hands"],
-      ["Real time", "Touch synced to what happens on screen"],
-      ["Android · Windows · XR", "SDK, including Unity"],
+      ["24", "Haptic points in the shirt"],
+      ["24 + 24", "Haptic points in the gloves, 24 in each"],
+      ["Real time", "Touch in sync with the game"],
+      ["Unity SDK", "Android · Windows · XR"],
     ],
-    gearLabel: "The gear",
-    gearTitle: ["One Shirt. A Pair of Gloves.", "Every World You Play."],
-    gearBody:
-      "A shirt and a pair of gloves, independently controlled tactile points, and one goal: to make what happens on screen land on your body. Hits are directional: a shot from the left lands on the left, and something behind you is felt on your back.",
-    gearPoints: [
-      ["Chest & back", "Impacts, pressure and direction, felt front or back."],
-      ["Shoulders & upper arms", "Recoil, contact and movement from the shoulders to the elbows."],
-      ["Forearms", "Contact and movement down to the wrists."],
-      ["Hands", "Touch, grip and texture on both hands, from palm to fingertips."],
+    storyLabel: "The missing sense",
+    storyTitle: ["Games Got Sight and Sound.", "Now They Get Touch."],
+    storyBody: [
+      "For years, touch in games meant a rumble in the controller: the same buzz for an explosion, a raindrop or a friend's hand, and only in your palms. Plectrum brings real touch into the game: precise, located and layered, across your upper body and your hands.",
+      "Plectrum's touch technology was built for the world of wellness, where touch has to be precise, gentle and reliable. In gaming, that precision is a huge advantage: it turns a game you watch into a game you are inside. Once you have felt it, there is no going back.",
     ],
-    worldsTitle: ["Real Touch.", "Wherever the Game", "Takes You."],
+    compareHead: ["Controller rumble", "Plectrum"],
+    compare: [
+      ["One motor, in your hands", "24 haptic points in the shirt, 24 in each glove"],
+      ["The same buzz for everything", "From an ant's footstep to an explosion"],
+      ["You feel that something happened", "You feel what happened, and where"],
+    ],
+    productsLabel: "Two wearables",
+    productsTitle: ["Two Ways", "Into the Game."],
+    productsBody: "Wear the shirt, the gloves, or both together. Each one adds a new layer of touch to the game.",
+    products: [
+      {
+        name: "Plectrum Haptic Shirt",
+        count: "24",
+        unit: "haptic points",
+        body: "Feel the game on your upper body: explosions and hits, recoil, a heartbeat, wind and rain, and a teammate's hand on your shoulder.",
+        image: "/gaming/shirt.webp",
+        alt: "The Plectrum haptic shirt with its haptic points glowing",
+      },
+      {
+        name: "Plectrum Haptic Gloves",
+        count: "24",
+        unit: "haptic points in each glove",
+        body: "Feel what your hands touch: the texture of an object, the grip of a weapon, a friend's high five. Built for hand tracking, with no controller in your hands.",
+        image: "/gaming/gloves.webp",
+        alt: "A pair of Plectrum haptic gloves, hands free, making a pinch gesture",
+      },
+    ],
+    touchLabel: "Continuity and depth",
+    touchTitle: ["From an Ant on Your Arm", "to an Explosion in Your Chest."],
+    touchBody:
+      "Real touch is not just on or off. Plectrum moves touch smoothly from point to point, so it can travel across your skin, and changes its depth, from the faintest tickle to a blast that shakes you.",
+    touchHint: "Pick a sensation",
+    touchCaption: "Shirt · 24 haptic points",
+    depthLabel: "Depth",
+    depthLevels: ["Faint", "Light", "Medium", "Strong", "Full force"],
+    sensations: {
+      ant: ["An ant on your arm", "Tiny steps that travel smoothly across your skin."],
+      rain: ["Rain", "Light, scattered drops, each in its own place."],
+      heart: ["Heartbeat", "A steady double beat in your chest."],
+      tap: ["A teammate's tap", "Two taps on the shoulder: I'm here."],
+      hit: ["A hit", "Sharp, sudden, exactly where it landed."],
+      blast: ["An explosion", "A shockwave that sweeps across your whole body."],
+    } as Record<Sensation, [string, string]>,
+    worldsTitle: ["Step Out of Your Room.", "Step Into the Game."],
     worldsBody:
-      "Your room stays your room. Your body goes into the game. Plectrum turns game events into precise physical sensations, so a world you only saw becomes a world you feel.",
+      "Put on the shirt and the gloves, and the game reaches you: rain on your hands, a teammate's hand on your shoulder, and the blast in front of you, felt in your chest.",
     worldsFrom: "Your room",
     worldsTo: "Your game",
     worldsHint: "Switch to step in",
-    features: {
-      intensityLabel: "01",
-      intensityTitle: "From a Whisper to an Impact",
-      intensityBody:
-        "Every tactile point is programmable in intensity and pattern: a faint tick of something nearby, a heartbeat, the full weight of a hit.",
-      intensityLevels: ["Whisper", "Light", "Pulse", "Strong", "Impact"],
-      intensityHint: "Drag to set the intensity",
-      mapLabel: "02",
-      mapTitle: "Feel Where It Came From",
-      mapBody:
-        "Hits are directional. A shot from the left lands on the left. Something behind you is felt on your back. Pick a zone to see where it is felt.",
-      zones: { chest: "Chest", shoulders: "Shoulders", arms: "Arms", hand: "Hands" },
-    },
     playLabel: "Made for play",
-    playTitle: ["Play the Worlds", "You Already Love."],
+    playTitle: ["Every Kind of Game.", "Every Kind of Touch."],
     playBody:
-      "Battles, scares, or just a high five with a friend across the world. The more you imagine, the more there is to feel.",
+      "Action and shooters are where it hits hardest: explosions, hits, the team beside you. But touch lives in the small moments too: wind, rain, a heartbeat, a dark presence behind you, a character's hand in yours.",
     worlds: [
-      ["Action", "Every hit has a direction", "/gaming/world-action.webp"],
-      ["Horror", "Feel your heart pounding", "/gaming/world-horror.webp"],
-      ["Social", "A touch from far away", "/gaming/world-social.webp"],
-      ["Imagination", "Anything you can imagine, and beyond", "/gaming/world-imagine.webp"],
+      ["Action", "Explosions, hits and recoil", "/gaming/world-action.webp"],
+      ["Horror", "Your heart pounding, something behind you", "/gaming/world-horror.webp"],
+      ["Social", "A teammate's hand, a friend's high five", "/gaming/world-social.webp"],
+      ["Imagination", "Wind, rain, and anything else you can imagine", "/gaming/world-imagine.webp"],
     ],
     worksWith: "Works with",
     platforms: ["XR headsets", "Windows PC", "Android", "Unity SDK"],
     wearTitle: "Easy to Wear. Easy to Play.",
     wear: [
-      ["A shirt that fits like a base layer", "Light, fitted fabric with the tactile points built in. Put it on and play."],
-      ["Gloves for real interaction", "A pair of gloves with tactile points on the fingertips and palms, made for hand tracking: no controller in your hands, just your hands, feeling what they touch."],
+      ["Fits like a base layer", "A light, fitted shirt with the haptic points built in. Put it on and play."],
+      ["Hands free", "Gloves made for hand tracking: no controller, just your hands, feeling what they touch."],
       ["Wireless", "Bluetooth connection and USB-C charging. No cables between you and the game."],
-      ["Pair once, play everywhere", "One setup in the app, then the wearables follow the game."],
+      ["Shirt, gloves, or both", "The game works with whatever you are wearing, and every piece adds more touch."],
     ],
     reserveLabel: "Early-access reservation",
     reserveTitle: ["Reserve for $50.", "Be First to Feel It."],
-    reserveBody: "Reservers get first access to Plectrum's gaming wearables, before they are offered to the public.",
+    reserveBody: "Reservers get first access to Plectrum's haptic shirt and gloves for gaming, before they are offered to the public.",
     perks: [
       ["Early access", "Your private link arrives before public sales open."],
       ["First-batch priority", "Reserved orders ship from the very first production run."],
@@ -101,7 +131,7 @@ const copy = {
     cardToday: "today",
     cardRefund: "Refunded in full if we do not go into production",
     cardRows: [
-      ["Includes", "Shirt + pair of gloves"],
+      ["Choose", "Shirt, gloves, or both"],
       ["Access", "Before public sales"],
       ["Shipping", "First production batch"],
     ],
@@ -109,18 +139,19 @@ const copy = {
     steps: [
       ["Reserve today", "Pay $50 to lock in your early-access spot."],
       ["Hear it first", "Progress updates and launch timing, before anyone else."],
-      ["Claim your gear", "When production starts, complete your order with priority."],
+      ["Claim your gear", "When production starts, choose your wearables and complete your order with priority."],
     ],
     faqLabel: "Questions",
     faqTitle: ["Questions,", "Answered."],
     faq: [
       ["What do I get for $50?", "An early-access spot: first access before public sales, priority shipping from the first production batch, and an invitation to share feedback during development."],
       ["Can I get my $50 back?", "Yes. If Plectrum does not go into production of the gaming wearables, your $50 is refunded in full."],
-      ["Which wearables are included?", "The gaming line starts with the Plectrum smart shirt and a pair of smart gloves."],
+      ["Which wearables are there?", "Two: the Plectrum haptic shirt, with 24 haptic points, and Plectrum haptic gloves, with 24 haptic points in each glove. Use either one, or both together."],
+      ["How is this different from controller vibration?", "A controller vibrates the same way for everything, and only in your hands. Plectrum spreads touch across your upper body and your hands, moves it smoothly between points and changes its depth, so you feel what happened and where."],
       ["When will it ship?", "A launch date has not been announced yet. Reservers will be the first to hear about timing."],
       ["Which platforms are supported?", "Plectrum's SDK supports Android, Windows and XR environments, with development environments for Unity. Supported games will be announced as development progresses."],
     ],
-    finalTitle: ["Claim Your", "Early-Access Spot."],
+    finalTitle: ["Once You Feel It,", "There's No Going Back."],
     finalBody: "First access, first-batch priority, and a $50 reservation refunded in full if we do not go into production.",
     floating: "Reserve for $50",
   },
@@ -135,70 +166,96 @@ const copy = {
     ] as [string, boolean][],
     soon: "בקרוב",
     badge: "ההרשמה לגישה מוקדמת פתוחה",
-    kicker: "לבוש הפטי לגיימינג ול־XR",
+    kicker: "לבישים הפטיים לגיימינג ול־XR",
     title: ["להרגיש את המשחק."],
     intro:
-      "פלקטרום מוסיפה את החוש החסר למשחקים שלכם: מגע אמיתי, דרך חולצה חכמה וזוג כפפות, בסנכרון עם כל רגע על המסך.",
+      "משחקים כבר נראים ונשמעים אמיתיים. פלקטרום מוסיפה את החוש שהיה חסר להם: מגע. חולצה הפטית וכפפות הפטיות שמאפשרות להרגיש כל פיצוץ, כל פגיעה וכל יד על הכתף, בדיוק במקום שבו זה קורה.",
     reserve: "שריון ב־$50",
     how: "איך זה עובד",
     refundNote: "החזר מלא אם לא נעבור לייצור",
     stats: [
-      ["$50", "שריון גישה מוקדמת בהחזר מלא"],
-      ["Shirt + Gloves", "פלג גוף עליון ושתי הידיים"],
-      ["Real time", "מגע מסונכרן עם מה שקורה על המסך"],
-      ["Android · Windows · XR", "סביבות פיתוח (SDK), כולל Unity"],
+      ["24", "נקודות רטט בחולצה"],
+      ["24 + 24", "נקודות רטט בכפפות, 24 בכל כפפה"],
+      ["Real time", "מגע בסנכרון עם המשחק"],
+      ["Unity SDK", "Android · Windows · XR"],
     ],
-    gearLabel: "הציוד",
-    gearTitle: ["חולצה אחת. זוג כפפות.", "כל עולם שאתם משחקים בו."],
-    gearBody:
-      "חולצה וזוג כפפות, נקודות מגע הנשלטות בנפרד, ומטרה אחת: שמה שקורה על המסך ינחת על הגוף. הפגיעות כיווניות: ירייה משמאל נוחתת משמאל, ומשהו מאחוריכם מורגש בגב.",
-    gearPoints: [
-      ["חזה וגב", "פגיעות, לחץ וכיוון, מלפנים או מאחור."],
-      ["כתפיים וזרועות עליונות", "רתע, מגע ותנועה מהכתפיים ועד המרפקים."],
-      ["אמות", "מגע ותנועה עד שורש כף היד."],
-      ["ידיים", "מגע, אחיזה ומרקם בשתי הידיים, מכף היד ועד קצות האצבעות."],
+    storyLabel: "החוש החסר",
+    storyTitle: ["למשחקים יש מראה וצליל.", "עכשיו יש להם גם מגע."],
+    storyBody: [
+      "במשך שנים, מגע במשחקים היה רטט בשלט: אותו זמזום לפיצוץ, לטיפת גשם או ליד של חבר, ורק בכפות הידיים. פלקטרום מכניסה למשחק מגע אמיתי: מדויק, ממוקם ורב־שכבתי, בפלג הגוף העליון ובידיים.",
+      "טכנולוגיית המגע של פלקטרום נבנתה לעולמות הוולנס, שבהם מגע חייב להיות מדויק, עדין ואמין. בגיימינג הדיוק הזה הוא יתרון עצום: הוא הופך משחק שצופים בו למשחק שנמצאים בתוכו. מי שהרגיש את זה פעם, לא חוזר אחורה.",
     ],
-    worldsTitle: ["מגע אמיתי.", "לכל מקום", "שהמשחק לוקח אתכם."],
+    compareHead: ["רטט בשלט", "פלקטרום"],
+    compare: [
+      ["מנוע אחד, בכפות הידיים", "24 נקודות רטט בחולצה, 24 בכל כפפה"],
+      ["אותו זמזום לכל דבר", "מצעד של נמלה ועד פיצוץ"],
+      ["מרגישים שמשהו קרה", "מרגישים מה קרה, ואיפה"],
+    ],
+    productsLabel: "שני לבישים",
+    productsTitle: ["שתי דרכים", "להיכנס למשחק."],
+    productsBody: "חולצה, כפפות, או שתיהן יחד. כל אחת מוסיפה למשחק שכבה חדשה של מגע.",
+    products: [
+      {
+        name: "החולצה ההפטית של פלקטרום",
+        count: "24",
+        unit: "נקודות רטט",
+        body: "להרגיש את המשחק בפלג הגוף העליון: פיצוצים ופגיעות, רתע, דפיקות לב, רוח וגשם, ויד של חבר לקבוצה על הכתף.",
+        image: "/gaming/shirt.webp",
+        alt: "החולצה ההפטית של פלקטרום עם נקודות הרטט מוארות",
+      },
+      {
+        name: "הכפפות ההפטיות של פלקטרום",
+        count: "24",
+        unit: "נקודות רטט בכל כפפה",
+        body: "להרגיש את מה שהידיים נוגעות בו: המרקם של חפץ, האחיזה בנשק, כיף מחבר. נבנו למעקב ידיים, בלי שלט ביד.",
+        image: "/gaming/gloves.webp",
+        alt: "זוג כפפות הפטיות של פלקטרום, ידיים חופשיות בתנועת צביטה",
+      },
+    ],
+    touchLabel: "רציפות ועומק",
+    touchTitle: ["מנמלה שהולכת על היד", "ועד פיצוץ שמרעיד את החזה."],
+    touchBody:
+      "מגע אמיתי הוא לא רק דולק או כבוי. פלקטרום מעבירה את המגע ברצף מנקודה לנקודה, כך שהוא יכול לנוע על העור, ומשנה את העומק שלו, מהדגדוג העדין ביותר ועד הדף שמטלטל אתכם.",
+    touchHint: "בחרו תחושה",
+    touchCaption: "חולצה · 24 נקודות רטט",
+    depthLabel: "עומק",
+    depthLevels: ["עדין", "קל", "בינוני", "חזק", "מלוא העוצמה"],
+    sensations: {
+      ant: ["נמלה על היד", "צעדים זעירים שנעים ברצף על העור."],
+      rain: ["גשם", "טיפות קלות ומפוזרות, כל אחת במקום שלה."],
+      heart: ["דפיקות לב", "פעימה כפולה וקבועה בחזה."],
+      tap: ["טפיחה של חבר לקבוצה", "שתי טפיחות על הכתף: אני כאן."],
+      hit: ["פגיעה", "חדה, פתאומית, בדיוק איפה שנחתה."],
+      blast: ["פיצוץ", "גל הדף שעובר על כל הגוף."],
+    } as Record<Sensation, [string, string]>,
+    worldsTitle: ["לצאת מהחדר.", "להיכנס למשחק."],
     worldsBody:
-      "החדר נשאר החדר שלכם. הגוף נכנס למשחק. פלקטרום מתרגמת אירועים במשחק לתחושות פיזיות מדויקות, כך שעולם שרק ראיתם הופך לעולם שאתם מרגישים.",
+      "לובשים את החולצה ואת הכפפות, והמשחק מגיע אליכם: גשם על הידיים, יד של חבר לקבוצה על הכתף, והפיצוץ שמולכם מורגש בחזה.",
     worldsFrom: "החדר שלכם",
     worldsTo: "המשחק שלכם",
     worldsHint: "החליפו כדי להיכנס",
-    features: {
-      intensityLabel: "01",
-      intensityTitle: "מלחישה ועד פגיעה",
-      intensityBody:
-        "כל נקודת מגע ניתנת לתכנות בעוצמה ובדפוס: תקתוק עדין של משהו קרוב, דופק, או כל המשקל של פגיעה.",
-      intensityLevels: ["לחישה", "קל", "פעימה", "חזק", "פגיעה"],
-      intensityHint: "גררו כדי לקבוע עוצמה",
-      mapLabel: "02",
-      mapTitle: "להרגיש מאיפה זה הגיע",
-      mapBody:
-        "הפגיעות כיווניות. ירייה משמאל נוחתת משמאל. משהו מאחוריכם מורגש בגב. בחרו אזור כדי לראות איפה מרגישים.",
-      zones: { chest: "חזה", shoulders: "כתפיים", arms: "זרועות", hand: "ידיים" },
-    },
     playLabel: "נבנה למשחק",
-    playTitle: ["לשחק בעולמות", "שאתם כבר אוהבים."],
+    playTitle: ["כל סוג של משחק.", "כל סוג של מגע."],
     playBody:
-      "קרבות, אימה, או סתם כיף עם חבר מהצד השני של העולם. ככל שמדמיינים יותר, יש יותר מה להרגיש.",
+      "במשחקי אקשן ויריות זה מכה הכי חזק: פיצוצים, פגיעות, הצוות שלצדכם. אבל מגע חי גם ברגעים הקטנים: רוח, גשם, דפיקות לב, נוכחות אפלה מאחוריכם, יד של דמות שאוחזת בידכם.",
     worlds: [
-      ["אקשן", "לכל פגיעה יש כיוון", "/gaming/world-action.webp"],
-      ["אימה", "תרגישו את דפיקות הלב", "/gaming/world-horror.webp"],
-      ["חברתי", "מגע מרחוק", "/gaming/world-social.webp"],
-      ["דמיון", "כל מה שתרצו לדמיין, ומעבר לו", "/gaming/world-imagine.webp"],
+      ["אקשן", "פיצוצים, פגיעות ורתע", "/gaming/world-action.webp"],
+      ["אימה", "דפיקות לב, ומשהו מאחוריכם", "/gaming/world-horror.webp"],
+      ["חברתי", "יד של חבר לקבוצה, כיף מחבר", "/gaming/world-social.webp"],
+      ["דמיון", "רוח, גשם, וכל מה שתרצו לדמיין", "/gaming/world-imagine.webp"],
     ],
     worksWith: "עובד עם",
     platforms: ["משקפי XR", "Windows PC", "Android", "Unity SDK"],
     wearTitle: "קל ללבוש. קל לשחק.",
     wear: [
-      ["חולצה שמתלבשת כמו שכבת בסיס", "בד קל וצמוד עם נקודות המגע בתוכו. לובשים ומשחקים."],
-      ["כפפות לאינטראקציה אמיתית", "זוג כפפות עם נקודות מגע בקצות האצבעות ובכפות הידיים, שנבנו למעקב ידיים: בלי שלט ביד, רק הידיים שלכם, שמרגישות את מה שהן נוגעות בו."],
+      ["מתלבשת כמו שכבת בסיס", "חולצה קלה וצמודה עם נקודות הרטט בתוכה. לובשים ומשחקים."],
+      ["ידיים חופשיות", "כפפות שנבנו למעקב ידיים: בלי שלט, רק הידיים שלכם, שמרגישות את מה שהן נוגעות בו."],
       ["אלחוטי", "חיבור Bluetooth וטעינת USB-C. בלי כבלים בינכם לבין המשחק."],
-      ["מצמידים פעם אחת, משחקים בכל מקום", "הגדרה אחת באפליקציה, ומשם הלבישים עוקבים אחרי המשחק."],
+      ["חולצה, כפפות או שתיהן", "המשחק עובד עם מה שאתם לובשים, וכל פריט מוסיף עוד מגע."],
     ],
     reserveLabel: "שריון גישה מוקדמת",
     reserveTitle: ["שריון ב־$50.", "ראשונים להרגיש."],
-    reserveBody: "מי ששריין מקבל גישה ראשונה ללבישים לגיימינג של פלקטרום, לפני שהם מוצעים לציבור.",
+    reserveBody: "מי ששריין מקבל גישה ראשונה לחולצה ולכפפות ההפטיות של פלקטרום לגיימינג, לפני שהן מוצעות לציבור.",
     perks: [
       ["גישה מוקדמת", "קישור פרטי יגיע אליכם לפני פתיחת המכירה לציבור."],
       ["עדיפות בסבב הראשון", "הזמנות משוריינות יישלחו מסבב הייצור הראשון."],
@@ -209,7 +266,7 @@ const copy = {
     cardToday: "היום",
     cardRefund: "החזר מלא אם לא נעבור לייצור",
     cardRows: [
-      ["כולל", "חולצה + זוג כפפות"],
+      ["בחירה", "חולצה, כפפות או שתיהן"],
       ["גישה", "לפני המכירה לציבור"],
       ["משלוח", "מסבב הייצור הראשון"],
     ],
@@ -217,33 +274,157 @@ const copy = {
     steps: [
       ["משריינים היום", "תשלום של $50 נועל את המקום שלכם בגישה המוקדמת."],
       ["שומעים ראשונים", "עדכוני התקדמות ומועדי השקה, לפני כולם."],
-      ["מממשים את ההזמנה", "כשהייצור מתחיל, משלימים את ההזמנה בעדיפות."],
+      ["מממשים את ההזמנה", "כשהייצור מתחיל, בוחרים את הלבישים ומשלימים את ההזמנה בעדיפות."],
     ],
     faqLabel: "שאלות",
     faqTitle: ["שאלות", "ותשובות."],
     faq: [
       ["מה מקבלים תמורת $50?", "מקום בגישה המוקדמת: גישה ראשונה לפני המכירה לציבור, עדיפות במשלוח מסבב הייצור הראשון והזמנה לשתף משוב במהלך הפיתוח."],
       ["אפשר לקבל את ה־$50 בחזרה?", "כן. אם פלקטרום לא תעבור לייצור של הלבישים לגיימינג, ה־$50 יוחזרו במלואם."],
-      ["אילו פריטים כלולים?", "קו הגיימינג מתחיל בחולצה החכמה ובזוג הכפפות החכמות של פלקטרום."],
+      ["אילו לבישים יש?", "שניים: החולצה ההפטית של פלקטרום, עם 24 נקודות רטט, והכפפות ההפטיות של פלקטרום, עם 24 נקודות רטט בכל כפפה. אפשר להשתמש באחד מהם, או בשניהם יחד."],
+      ["במה זה שונה מהרטט של השלט?", "שלט רוטט באותה צורה לכל דבר, ורק בידיים. פלקטרום פורשת את המגע על פלג הגוף העליון ועל הידיים, מעבירה אותו ברצף בין נקודות ומשנה את העומק שלו, כך שמרגישים מה קרה ואיפה."],
       ["מתי זה יישלח?", "מועד השקה עדיין לא פורסם. המשריינים יהיו הראשונים לשמוע על לוחות הזמנים."],
       ["באילו פלטפורמות זה נתמך?", "ה־SDK של פלקטרום תומך בסביבות Android, Windows ו־XR, וכולל סביבות פיתוח ל־Unity. משחקים נתמכים יפורסמו עם התקדמות הפיתוח."],
     ],
-    finalTitle: ["שריינו את המקום", "שלכם בגישה המוקדמת."],
+    finalTitle: ["מי שהרגיש פעם,", "לא חוזר אחורה."],
     finalBody: "גישה ראשונה, עדיפות בסבב הראשון ושריון של $50 בהחזר מלא אם לא נעבור לייצור.",
     floating: "שריון ב־$50",
   },
 };
 
-/** Touch points detected on /gaming/body.webp, in percent of the image.
- * shoulders = shoulders and upper arms (above the elbow), arms = forearms. */
-const zoneDots: Record<Zone, [number, number][]> = {
-  chest: [[39.3, 18], [60.3, 18], [42.1, 18.6], [57.4, 18.6], [45.1, 19], [54.5, 19], [48.3, 19.3], [51.4, 19.3], [38.3, 20.8], [61.2, 20.8], [41.5, 21.3], [58.1, 21.4], [44.8, 21.8], [54.9, 21.8], [48.2, 22.1], [51.6, 22.1], [37.5, 23.8], [62.1, 23.8], [41, 24.3], [58.7, 24.4], [44.5, 24.7], [55.2, 24.7], [48.1, 24.9], [51.6, 24.9], [36.9, 27.1], [62.8, 27.1], [40.6, 27.6], [59.1, 27.6], [44.3, 27.9], [55.4, 27.9], [48, 28.1], [51.7, 28.1], [62.7, 30.6], [36.8, 30.7], [40.4, 31.1], [59.2, 31.1], [44.2, 31.2], [55.5, 31.3], [48, 31.4], [51.7, 31.4], [37.4, 33.9], [62.2, 34.1], [40.8, 34.4], [58.8, 34.4], [44.3, 34.6], [55.3, 34.6], [48, 34.7], [51.7, 34.7], [61.3, 37.1], [38.1, 37.2], [41, 37.7], [58.5, 37.7], [44.4, 37.9], [48, 37.9], [51.6, 37.9], [55.2, 37.9], [41, 40.9], [58.5, 40.9], [44.4, 41.1], [48, 41.1], [51.6, 41.1], [55.1, 41.1], [58.4, 44.1], [41, 44.2], [44.4, 44.3], [48, 44.3], [51.6, 44.3], [55.1, 44.3], [41.1, 47.4], [58.3, 47.4], [44.5, 47.5], [55, 47.5], [51.6, 47.6], [47.9, 47.7], [41.1, 50.7], [58.2, 50.7], [44.5, 50.9], [55, 50.9], [47.9, 51], [51.5, 51], [41.1, 54], [58.2, 54], [44.5, 54.3], [54.9, 54.3], [48, 54.4], [51.5, 54.4], [58.3, 57.3], [41.1, 57.4], [54.9, 57.5], [44.5, 57.7], [48, 57.8], [51.5, 57.8], [58.2, 60.8], [41.1, 60.9], [44.4, 61.1], [54.9, 61.1], [47.9, 61.2], [51.5, 61.2], [41.1, 64.2], [58.1, 64.2], [54.9, 64.4], [44.5, 64.5], [47.9, 64.6], [51.4, 64.6], [58.1, 67.4], [41.1, 67.5], [54.8, 67.7], [44.5, 67.8], [47.9, 67.9], [51.4, 67.9], [41.1, 70.7], [58.1, 70.7], [44.5, 71], [54.8, 71], [47.9, 71.1], [51.4, 71.1], [41.1, 73.9], [58, 73.9], [44.5, 74.1], [54.7, 74.1], [47.9, 74.3], [51.3, 74.3]],
-  shoulders: [[37, 11.7], [62.4, 11.7], [65.2, 13.1], [34.1, 13.2], [37.6, 13.3], [61.7, 13.3], [67.3, 13.8], [32.2, 13.9], [64.3, 14.6], [34.9, 14.7], [70.3, 14.8], [29, 14.9], [30.1, 15.7], [69.3, 15.7], [32.4, 16.5], [26.6, 16.6], [66.8, 16.6], [72.9, 16.6], [27.8, 17.5], [71.6, 17.6], [29.8, 18.9], [69.6, 18.9], [24.1, 19.4], [75.2, 19.4], [73.9, 20], [25.4, 20.1], [27.4, 21.4], [71.8, 21.4], [23.8, 23.1], [75.5, 23.1], [25.8, 24.3], [73.4, 24.4], [22.7, 26.6], [76.6, 26.6], [24.8, 27.5], [74.4, 27.5], [21.4, 32.8], [77.9, 33.2], [24.4, 33.5], [74.9, 33.5], [78.1, 35.8], [21.1, 35.9], [23.6, 36.6], [75.7, 36.7], [20.3, 39.1], [78.9, 39.2], [22.7, 39.9], [76.5, 39.9], [19.8, 42.1], [79.4, 42.2], [22.1, 42.9], [77.2, 43]],
-  arms: [[18.1, 47.9], [81.1, 48], [17.5, 50.7], [81.8, 50.8], [20.6, 51.1], [78.8, 51.2], [17.1, 53.6], [82.2, 53.7], [20.4, 54], [79.1, 54.1], [16.8, 56.8], [82.6, 56.8], [19.9, 57], [79.4, 57.1], [16.6, 59.8], [82.8, 59.8], [19.4, 60.1], [80, 60.2], [16.2, 62.7], [83.2, 62.8], [18.9, 63], [80.5, 63.1], [15.7, 65.5], [83.9, 65.7], [18.3, 65.9], [81, 66]],
-  hand: [[15.3, 74.7], [84.1, 74.7], [17.5, 75.1], [81.9, 75.1], [19.6, 75.3], [79.9, 75.3], [11.3, 75.6], [88, 75.6], [14.5, 77], [84.9, 77], [90.2, 77.1], [9.2, 77.2], [20.2, 77.5], [79.1, 77.5], [16.4, 77.6], [18.2, 77.7], [81.1, 77.7], [83.1, 77.7], [7.1, 79.1], [92.3, 79.1], [13.4, 79.3], [85.9, 79.3], [20.6, 79.7], [78.8, 79.7], [15.8, 80.1], [83.6, 80.1], [18.2, 80.3], [81.2, 80.3], [12.4, 81.6], [87, 81.6], [78.5, 81.8], [20.9, 81.9], [15.4, 82.6], [81.1, 82.6], [84, 82.6], [18.2, 82.7], [21.6, 83.8], [11.1, 84], [77.8, 84], [88.2, 84], [18.3, 85.4], [14.6, 85.5], [80.9, 85.5], [84.7, 85.5], [77.1, 85.6], [22.2, 85.7], [89.1, 86.3], [10.4, 86.4], [22.6, 87.7], [76.7, 87.7], [18.3, 87.9], [80.9, 87.9], [14.3, 88.3], [85, 88.3], [9.6, 88.6], [89.7, 88.7], [18.4, 90.3], [80.8, 90.3], [14, 90.8], [85.3, 90.9]],
+/* ---------- Touch field: the haptic points of the real shirt (/gaming/shirt.webp) ---------- */
+
+/** Haptic points visible on the front of the shirt photo, in percent of the image. */
+const points: { x: number; y: number }[] = [
+  [29.4, 16.2], [69.2, 16.2],
+  [20, 27.6], [38.3, 25.9], [60.9, 25.9], [79.3, 27.6],
+  [18, 42.4], [49.7, 42.7], [81.5, 42.4],
+  [15.8, 56.2], [83.6, 56.2],
+  [42.1, 64.1], [57.3, 64.1],
+  [15.8, 70.6], [83.6, 70.6],
+  [39.3, 78.9], [60.1, 78.9],
+  [15.7, 82.3], [83.7, 82.3],
+].map(([x, y]) => ({ x, y }));
+
+/** Deterministic noise in [0, 1). */
+const noise = (n: number) => {
+  const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return v - Math.floor(v);
 };
 
-const pointZones: Zone[] = ["chest", "shoulders", "arms", "hand"];
+const near = (x: number, y: number, cx: number, cy: number, radius: number) =>
+  Math.max(0, 1 - Math.hypot(x - cx, y - cy) / radius);
+
+const bump = (phase: number, at: number, width: number) => Math.exp(-(((phase - at) / width) ** 2));
+
+/** The ant walks up the sleeve, from the wrist to the shoulder, passing between the haptic points. */
+const antPath = [[15.7, 86], [15.7, 82.3], [15.8, 70.6], [15.8, 56.2], [18, 42.4], [20, 27.6], [29.4, 16.2], [36, 12]];
+const antSegments = antPath.slice(1).map(([x, y], index) => Math.hypot(x - antPath[index][0], y - antPath[index][1]));
+const antLength = antSegments.reduce((sum, length) => sum + length, 0);
+
+const antAt = (t: number) => {
+  let distance = ((t / 9) % 1) * antLength;
+  for (let index = 0; index < antSegments.length; index++) {
+    if (distance <= antSegments[index]) {
+      const k = distance / antSegments[index];
+      const [x0, y0] = antPath[index];
+      const [x1, y1] = antPath[index + 1];
+      return { x: x0 + (x1 - x0) * k, y: y0 + (y1 - y0) * k };
+    }
+    distance -= antSegments[index];
+  }
+  return { x: antPath[0][0], y: antPath[0][1] };
+};
+
+/** Intensity (0 to 1) of every haptic point at time t, in seconds. */
+function sample(sensation: Sensation, t: number): number[] {
+  switch (sensation) {
+    case "ant": {
+      const ant = antAt(t);
+      return points.map(({ x, y }) => 0.5 * near(x, y, ant.x, ant.y, 13));
+    }
+    case "rain":
+      return points.map((_, i) => {
+        const cycle = 1.1 + noise(i) * 1.2;
+        const phase = (t + noise(i + 40) * cycle) % cycle;
+        return 0.5 * Math.max(0, 1 - phase / 0.16);
+      });
+    case "heart": {
+      const phase = t % 1.05;
+      const beat = bump(phase, 0.08, 0.05) + 0.7 * bump(phase, 0.34, 0.05);
+      return points.map(({ x, y }) => Math.min(1, 0.85 * beat * near(x, y, 60.9, 25.9, 24)));
+    }
+    case "tap": {
+      const phase = t % 2.2;
+      const taps = bump(phase, 0.25, 0.05) + bump(phase, 0.55, 0.05);
+      return points.map(({ x, y }) => 0.7 * taps * near(x, y, 69.2, 16.2, 15));
+    }
+    case "hit": {
+      const cycle = Math.floor(t / 1.7);
+      const phase = t % 1.7;
+      const target = points[Math.floor(noise(cycle) * points.length)];
+      const envelope = phase < 0.04 ? phase / 0.04 : Math.exp(-(phase - 0.04) * 6);
+      return points.map(({ x, y }) => envelope * near(x, y, target.x, target.y, 17));
+    }
+    case "blast": {
+      const phase = t % 2.8;
+      const front = phase * 80;
+      return points.map(({ x, y }, i) => {
+        const d = Math.hypot(x + 20, y - 45);
+        const wave = Math.max(0, 1 - Math.abs(d - front) / 26);
+        const rumble = 0.45 * Math.exp(-phase * 1.6) * (0.6 + 0.4 * noise(i + Math.floor(t * 18)));
+        return Math.min(1, wave + (front > d ? rumble : 0));
+      });
+    }
+  }
+}
+
+function TouchField({ sensation, caption, alt }: { sensation: Sensation; caption: string; alt: string }) {
+  const dotRefs = useRef<(HTMLElement | null)[]>([]);
+  const antRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const paint = (t: number) => {
+      sample(sensation, t).forEach((value, index) => dotRefs.current[index]?.style.setProperty("--v", value.toFixed(3)));
+      if (antRef.current) {
+        const ant = antAt(t);
+        antRef.current.style.left = `${ant.x}%`;
+        antRef.current.style.top = `${ant.y}%`;
+      }
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      paint(sensation === "blast" ? 0.6 : sensation === "tap" ? 0.25 : sensation === "heart" ? 0.08 : 4);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now();
+    const loop = (now: number) => {
+      paint((now - start) / 1000);
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, [sensation]);
+
+  return (
+    <figure className="g-field">
+      <div className="g-field-shirt">
+        {/* eslint-disable-next-line @next/next/no-img-element -- generated product photograph */}
+        <img src="/gaming/shirt.webp" alt={alt} width={1024} height={1024} loading="lazy" />
+        {points.map(({ x, y }, index) => (
+          <i
+            key={index}
+            aria-hidden="true"
+            style={{ left: `${x}%`, top: `${y}%` }}
+            ref={(node) => { dotRefs.current[index] = node; }}
+          />
+        ))}
+        {sensation === "ant" && <b className="g-field-ant" aria-hidden="true" ref={antRef} />}
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
 
 function Lines({ lines }: { lines: string[] }) {
   return <>{lines.map((line, index) => <span className="g-line" key={index}>{line}</span>)}</>;
@@ -260,8 +441,8 @@ export default function GamingPage() {
   const reserveRef = useRef<HTMLElement>(null);
   const [pastHero, setPastHero] = useState(false);
   const [atReserve, setAtReserve] = useState(false);
-  const [level, setLevel] = useState(3);
-  const [zone, setZone] = useState<Zone>("chest");
+  const [sensation, setSensation] = useState<Sensation>("ant");
+  const [autoSensation, setAutoSensation] = useState(true);
   const [inGame, setInGame] = useState(false);
   const [autoSwitch, setAutoSwitch] = useState(true);
   const [marketsOpen, setMarketsOpen] = useState(false);
@@ -292,6 +473,15 @@ export default function GamingPage() {
   }, [autoSwitch]);
 
   useEffect(() => {
+    if (!autoSensation || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setSensation((value) => sensationKeys[(sensationKeys.indexOf(value) + 1) % sensationKeys.length]),
+      4200,
+    );
+    return () => window.clearInterval(timer);
+  }, [autoSensation]);
+
+  useEffect(() => {
     if (!marketsOpen) return;
     const close = (event: MouseEvent | KeyboardEvent) => {
       if (event instanceof KeyboardEvent ? event.key === "Escape" : !marketsRef.current?.contains(event.target as Node)) {
@@ -311,8 +501,13 @@ export default function GamingPage() {
     setInGame(game);
   };
 
+  const chooseSensation = (key: Sensation) => {
+    setAutoSensation(false);
+    setSensation(key);
+  };
+
   const showFloating = pastHero && !atReserve;
-  const f = t.features;
+  const depth = sensationDepth[sensation];
 
   return (
     <SiteShell>
@@ -352,7 +547,7 @@ export default function GamingPage() {
             <p className="g-hero-intro">{t.intro}</p>
             <div className="g-hero-actions">
               <a className="g-btn g-btn-primary" href={RESERVE_URL}>{t.reserve}<Arrow /></a>
-              <a className="g-btn g-btn-ghost" href="#gear">{t.how}</a>
+              <a className="g-btn g-btn-ghost" href="#story">{t.how}</a>
             </div>
             <p className="g-hero-note">{t.refundNote}</p>
           </div>
@@ -366,46 +561,89 @@ export default function GamingPage() {
           </div>
         </section>
 
-        {/* ---------- THE GEAR ---------- */}
-        <section className="g-gear" id="gear">
-          <div className="g-gear-copy">
-            <p className="g-dot-label">{t.gearLabel}</p>
-            <h2><Lines lines={t.gearTitle} /></h2>
-            <p>{t.gearBody}</p>
-            <ul className="g-gear-points">
-              {t.gearPoints.map(([title, body], index) => {
-                const key = pointZones[index];
-                return (
-                  <li key={title}>
-                    <button
-                      type="button"
-                      className={key === zone ? "g-gear-point is-active" : "g-gear-point"}
-                      aria-pressed={key === zone}
-                      onClick={() => setZone(key)}
-                      onPointerEnter={(event) => event.pointerType === "mouse" && setZone(key)}
-                    >
-                      <i aria-hidden="true" />
-                      <span><strong>{title}</strong><span>{body}</span></span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+        {/* ---------- THE MISSING SENSE ---------- */}
+        <section className="g-story" id="story">
+          <div className="g-story-head">
+            <p className="g-dot-label">{t.storyLabel}</p>
+            <h2><Lines lines={t.storyTitle} /></h2>
           </div>
-          <figure className="g-body">
-            {/* eslint-disable-next-line @next/next/no-img-element -- generated product photograph */}
-            <img src="/gaming/body.webp" alt="Plectrum gaming shirt and a pair of gloves with touch points" width={1024} height={1024} loading="lazy" />
-            {(Object.keys(zoneDots) as Zone[]).map((key) =>
-              zoneDots[key].map(([x, y], index) => (
-                <i
-                  className={key === zone ? "g-spot is-active" : "g-spot"}
-                  style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(index % 7) * 120}ms` }}
-                  aria-hidden="true"
-                  key={`${key}-${index}`}
-                />
-              )),
-            )}
-          </figure>
+          <div className="g-story-body">
+            {t.storyBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <div className="g-compare" role="table">
+              <div className="g-compare-row g-compare-head" role="row">
+                {t.compareHead.map((head) => <span role="columnheader" key={head}>{head}</span>)}
+              </div>
+              {t.compare.map(([before, after]) => (
+                <div className="g-compare-row" role="row" key={before}>
+                  <span role="cell">{before}</span>
+                  <span role="cell">{after}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- TWO WEARABLES ---------- */}
+        <section className="g-products">
+          <div className="g-products-head">
+            <p className="g-dot-label">{t.productsLabel}</p>
+            <h2><Lines lines={t.productsTitle} /></h2>
+            <p>{t.productsBody}</p>
+          </div>
+          <div className="g-products-grid">
+            {t.products.map((product) => (
+              <article className="g-product" key={product.name}>
+                <figure>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- generated product photograph */}
+                  <img src={product.image} alt={product.alt} width={1024} height={1024} loading="lazy" />
+                </figure>
+                <div className="g-product-copy">
+                  <h3>{product.name}</h3>
+                  <p className="g-product-count"><strong>{product.count}</strong><span>{product.unit}</span></p>
+                  <p>{product.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- CONTINUITY AND DEPTH (light sheet) ---------- */}
+        <section className="g-sheet g-sheet-light g-touch">
+          <div className="g-touch-copy">
+            <p className="g-dot-label g-dot-label-dark">{t.touchLabel}</p>
+            <h2><Lines lines={t.touchTitle} /></h2>
+            <p>{t.touchBody}</p>
+            <div className="g-sensations" role="group" aria-label={t.touchHint}>
+              {sensationKeys.map((key) => (
+                <button
+                  type="button"
+                  key={key}
+                  className={key === sensation ? "is-on" : ""}
+                  aria-pressed={key === sensation}
+                  onClick={() => chooseSensation(key)}
+                >
+                  <strong>{t.sensations[key][0]}</strong>
+                  <span className="g-sensation-depth" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map((level) => <i key={level} className={level <= sensationDepth[key] ? "is-on" : ""} />)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="g-touch-stage">
+            <TouchField sensation={sensation} caption={t.touchCaption} alt={t.products[0].alt} />
+            <div className="g-touch-readout" aria-live="polite">
+              <strong>{t.sensations[sensation][0]}</strong>
+              <p>{t.sensations[sensation][1]}</p>
+              <div className="g-depth">
+                <span>{t.depthLabel}</span>
+                <span className="g-depth-bar" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((level) => <i key={level} className={level <= depth ? "is-on" : ""} />)}
+                </span>
+                <b>{t.depthLevels[depth - 1]}</b>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* ---------- ROOM TO GAME (light sheet) ---------- */}
@@ -429,40 +667,6 @@ export default function GamingPage() {
             <img className="g-worlds-game" src="/gaming/game.webp" alt="" width={1024} height={1024} loading="lazy" />
             <figcaption>{inGame ? t.worldsTo : t.worldsFrom}</figcaption>
           </figure>
-        </section>
-
-        {/* ---------- FEATURE CARDS ---------- */}
-        <section className="g-sheet g-sheet-light g-features">
-          {/* 01 intensity */}
-          <article className="g-card g-card-blue">
-            <div className="g-card-copy">
-              <span className="g-card-num">{f.intensityLabel}</span>
-              <h3>{f.intensityTitle}</h3>
-              <p>{f.intensityBody}</p>
-              <div className="g-level">
-                <strong>{level}</strong>
-                <span>{f.intensityLevels[level - 1]}</span>
-              </div>
-              <input
-                className="g-level-input"
-                type="range"
-                min={1}
-                max={5}
-                step={1}
-                value={level}
-                onChange={(event) => setLevel(Number(event.target.value))}
-                aria-label={f.intensityHint}
-              />
-              <p className="g-hint g-hint-light">{f.intensityHint}</p>
-            </div>
-            <div className="g-pulse-stage" aria-hidden="true" style={{ "--lvl": level } as React.CSSProperties}>
-              <div className="g-pulse-core" />
-              {[0, 1, 2, 3, 4].map((ring) => (
-                <i key={ring} className={ring < level ? "is-on" : ""} style={{ "--i": ring } as React.CSSProperties} />
-              ))}
-            </div>
-          </article>
-
         </section>
 
         {/* ---------- WORLDS GALLERY ---------- */}
@@ -496,22 +700,16 @@ export default function GamingPage() {
         </section>
 
         {/* ---------- EASY TO WEAR ---------- */}
-        <section className="g-wear">
-          <figure className="g-wear-image">
-            {/* eslint-disable-next-line @next/next/no-img-element -- generated photograph */}
-            <img src="/gaming/gloves.webp" alt="A pair of Plectrum gaming gloves, hands free, making a pinch gesture" width={1024} height={1024} loading="lazy" />
-          </figure>
-          <div className="g-wear-copy">
-            <h2>{t.wearTitle}</h2>
-            <ol>
-              {t.wear.map(([title, body], index) => (
-                <li key={title}>
-                  <span>0{index + 1}</span>
-                  <div><h3>{title}</h3><p>{body}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <section className="g-wear g-wear-strip">
+          <h2>{t.wearTitle}</h2>
+          <ol>
+            {t.wear.map(([title, body], index) => (
+              <li key={title}>
+                <span>0{index + 1}</span>
+                <div><h3>{title}</h3><p>{body}</p></div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* ---------- RESERVE ---------- */}
