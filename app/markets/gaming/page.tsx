@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SiteShell } from "../../components/SiteShell";
 import { useLanguage } from "../../components/LanguageProvider";
 import "./gaming.css";
@@ -455,25 +455,48 @@ export default function GamingPage() {
   const [world, setWorld] = useState(0);
   const panelsRef = useRef<HTMLDivElement>(null);
 
-  /** On phones the worlds sit in a sticky stack: scrolling down opens one world after another. */
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  /**
+   * On phones the worlds are a deck of sticky cards: each one pins under the progress bar and the
+   * next slides up over it. Layout is pure CSS, so fast scrolls and taps cannot break it; this only
+   * paints the progress bar and dims the card being covered.
+   */
   useEffect(() => {
-    const stack = panelsRef.current;
-    const runway = stack?.parentElement;
-    if (!stack || !runway) return;
+    const deck = panelsRef.current;
+    const bar = progressRef.current;
+    if (!deck || !bar) return;
     const phone = window.matchMedia(PHONE_QUERY);
+    const cards = Array.from(deck.children) as HTMLElement[];
+    const segments = Array.from(bar.children) as HTMLElement[];
     let frame = 0;
-    const update = () => {
+    const paint = () => {
       frame = 0;
-      if (!phone.matches) return;
-      const travel = runway.offsetHeight - stack.offsetHeight;
-      if (travel <= 0) return;
-      const progress = Math.min(0.999, Math.max(0, (stack.getBoundingClientRect().top - runway.getBoundingClientRect().top) / travel));
-      setWorld(Math.floor(progress * stack.children.length));
+      if (!phone.matches || cards.length < 2) {
+        cards.forEach((card) => card.style.removeProperty("--cover"));
+        return;
+      }
+      const height = cards[0].offsetHeight;
+      const gap = parseFloat(getComputedStyle(cards[1]).marginTop) || 0;
+      const step = height + gap;
+      const scrolled = parseFloat(getComputedStyle(cards[0]).top) - deck.getBoundingClientRect().top;
+      const last = cards.length - 1;
+      const linger = Math.max(1, deck.offsetHeight - (last * step + height));
+      segments.forEach((segment, index) => {
+        const span = index === last ? linger : step;
+        const fill = Math.min(1, Math.max(0, (scrolled - index * step) / span));
+        segment.style.setProperty("--fill", fill.toFixed(3));
+        segment.classList.toggle("is-on", (index === 0 || scrolled >= index * step - 1) && (index === last || scrolled < (index + 1) * step));
+      });
+      cards.forEach((card, index) => {
+        const cover = index === last ? 0 : Math.min(1, Math.max(0, (scrolled - index * step) / step));
+        card.style.setProperty("--cover", cover.toFixed(3));
+      });
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame) frame = requestAnimationFrame(paint);
     };
-    update();
+    paint();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -481,7 +504,7 @@ export default function GamingPage() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [language]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -711,6 +734,14 @@ export default function GamingPage() {
             <p>{t.playBody}</p>
           </div>
           <div className="g-panels-runway">
+            <div className="g-panels-progress" ref={progressRef} aria-hidden="true">
+              {t.worlds.map(([name]) => (
+                <span key={name}>
+                  <b>{name}</b>
+                  <i />
+                </span>
+              ))}
+            </div>
             <div className="g-panels" ref={panelsRef}>
               {t.worlds.map(([name, line, image], index) => (
                 <button
@@ -718,10 +749,10 @@ export default function GamingPage() {
                   className={world === index ? "g-panel is-open" : "g-panel"}
                   onMouseEnter={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
                   onFocus={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
-                  onClick={() => setWorld(index)}
+                  onClick={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
                   aria-expanded={world === index}
                   key={name}
-                  style={{ backgroundImage: `url(${image})` }}
+                  style={{ backgroundImage: `url(${image})`, "--i": index } as CSSProperties}
                 >
                   <span className="g-panel-name">{name}</span>
                   <span className="g-panel-line">{line}</span>
