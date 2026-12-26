@@ -4537,3 +4537,86 @@ html[dir="rtl"] .back-to-top {
     object-position: 68% top;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Seamless hero imagery: each photo dissolves into the page on every */
+/* side through a wide, soft mask, so no image edge is ever visible.  */
+/* ------------------------------------------------------------------ */
+
+/* Applications, desktop */
+@media (min-width: 821px) {
+  .clinical-hero-media {
+    top: var(--header-h);
+    background: transparent;
+  }
+
+  .clinical-hero-visual img {
+    object-position: right top;
+    -webkit-mask-image: radial-gradient(ellipse 52% 78% at 74% 44%, #000 38%, rgba(0, 0, 0, 0.6) 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse 52% 78% at 74% 44%, #000 38%, rgba(0, 0, 0, 0.6) 62%, transparent 100%);
+  }
+
+  .clinical-hero::before {
+    top: 0;
+    background: linear-gradient(
+      90deg,
+      var(--blue-deep) 0%,
+      rgba(4, 24, 56, 0.9) 28%,
+      rgba(4, 24, 56, 0.45) 48%,
+      transparent 66%
+    );
+  }
+}
+
+/* Home, desktop: start the fade further in so the photo has no top edge under the bar. */
+.hero-products-visual {
+  -webkit-mask-image:
+    radial-gradient(ellipse 70% 80% at 72% 52%, #000 34%, rgba(0, 0, 0, 0.55) 58%, transparent 82%);
+  mask-image:
+    radial-gradient(ellipse 70% 80% at 72% 52%, #000 34%, rgba(0, 0, 0, 0.55) 58%, transparent 82%);
+}
+
+@media (max-width: 820px) {
+  /* Applications, phone: the photo floats in the page and fades out on all sides. */
+  .clinical-hero-media {
+    background: transparent;
+    aspect-ratio: 1;
+    max-height: min(60svh, 470px);
+    margin-top: 0;
+  }
+
+  .clinical-hero-media::before,
+  .clinical-hero-media::after {
+    content: none;
+  }
+
+  .clinical-hero-visual {
+    inset: 0;
+  }
+
+  .clinical-hero-visual img {
+    object-position: 70% 30%;
+    -webkit-mask-image: radial-gradient(ellipse 58% 56% at 62% 48%, #000 42%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 58% 56% at 62% 48%, #000 42%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+  }
+
+  .clinical-hero .page-hero-copy {
+    margin-top: -96px;
+  }
+
+  /* Home, phone: the family photo rises behind the buttons and dissolves on every side. */
+  .hero-products-visual {
+    position: relative;
+    z-index: 0;
+    margin-top: -36px;
+    aspect-ratio: 1;
+    background-position: 74% 45%;
+    -webkit-mask-image: radial-gradient(ellipse 62% 54% at 58% 54%, #000 42%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 62% 54% at 58% 54%, #000 42%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 5;
+  }
+}
