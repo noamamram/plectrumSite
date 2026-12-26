@@ -4755,3 +4755,15 @@ html[dir="rtl"] .back-to-top {
     display: none;
   }
 }
+
+/* The browser paints the strip above the page (status bar, overscroll) with the page background.
+   Pages whose hero is darker than the site navy use their hero's colour there, so no band shows. */
+html:has(.hero-products-visual),
+html:has(.hero-products-visual) body {
+  background: #010517;
+}
+
+html:has(.g-page),
+html:has(.g-page) body {
+  background: #020a1c;
+}

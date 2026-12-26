@@ -1500,7 +1500,7 @@ html[dir="rtl"] .g-compare-row span:last-child {
   html[dir="rtl"] .g-hero-media {
     background:
       linear-gradient(0deg, rgba(2, 10, 28, 1) 42%, rgba(2, 10, 28, 0.35) 66%, rgba(2, 10, 28, 0) 82%),
-      linear-gradient(180deg, rgba(2, 10, 28, 0.85) 0, rgba(2, 10, 28, 0) 110px),
+      linear-gradient(180deg, var(--g-ink) 0, var(--g-ink) 44px, rgba(2, 10, 28, 0.7) 90px, rgba(2, 10, 28, 0) 190px),
       url("/gaming/hero.webp") 84% 44px / auto 58% no-repeat,
       var(--g-ink);
   }
