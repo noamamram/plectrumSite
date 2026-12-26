@@ -1463,3 +1463,40 @@ html[dir="rtl"] .g-compare-row span:last-child {
 .g-touch-readout p {
   margin-bottom: 16px;
 }
+
+/* Phones: the worlds stay stacked; the stack sticks while you scroll and opens one world after another. */
+@media (max-width: 820px) {
+  .g-panels-runway {
+    height: 240svh;
+  }
+
+  .g-panels {
+    position: sticky;
+    top: calc(var(--header-h) + 14px);
+    gap: 10px;
+  }
+
+  .g-panel {
+    height: 72px;
+    padding: 20px 22px;
+  }
+
+  /* leave room under the stack for the floating reserve button */
+  .g-panel.is-open {
+    height: min(380px, calc(100svh - var(--header-h) - 3 * 72px - 3 * 10px - 110px));
+  }
+
+  .g-panel:not(.is-open) {
+    justify-content: center;
+  }
+
+  .g-panel:not(.is-open) .g-panel-line {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .g-panel {
+    transition: none;
+  }
+}

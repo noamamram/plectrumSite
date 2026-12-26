@@ -379,6 +379,11 @@ function sample(sensation: Sensation, t: number): number[] {
   }
 }
 
+const PHONE_QUERY = "(max-width: 820px)";
+
+/** On phones the worlds gallery follows the scroll, so hover and focus must not open a world. */
+const scrollDrivenWorlds = () => window.matchMedia(PHONE_QUERY).matches;
+
 function TouchField({ sensation, caption, alt }: { sensation: Sensation; caption: string; alt: string }) {
   const dotRefs = useRef<(HTMLElement | null)[]>([]);
   const antRef = useRef<HTMLElement>(null);
@@ -448,6 +453,35 @@ export default function GamingPage() {
   const [marketsOpen, setMarketsOpen] = useState(false);
   const marketsRef = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState(0);
+  const panelsRef = useRef<HTMLDivElement>(null);
+
+  /** On phones the worlds sit in a sticky stack: scrolling down opens one world after another. */
+  useEffect(() => {
+    const stack = panelsRef.current;
+    const runway = stack?.parentElement;
+    if (!stack || !runway) return;
+    const phone = window.matchMedia(PHONE_QUERY);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!phone.matches) return;
+      const travel = runway.offsetHeight - stack.offsetHeight;
+      if (travel <= 0) return;
+      const progress = Math.min(0.999, Math.max(0, (stack.getBoundingClientRect().top - runway.getBoundingClientRect().top) / travel));
+      setWorld(Math.floor(progress * stack.children.length));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -676,22 +710,24 @@ export default function GamingPage() {
             <h2><Lines lines={t.playTitle} /></h2>
             <p>{t.playBody}</p>
           </div>
-          <div className="g-panels">
-            {t.worlds.map(([name, line, image], index) => (
-              <button
-                type="button"
-                className={world === index ? "g-panel is-open" : "g-panel"}
-                onMouseEnter={() => setWorld(index)}
-                onFocus={() => setWorld(index)}
-                onClick={() => setWorld(index)}
-                aria-expanded={world === index}
-                key={name}
-                style={{ backgroundImage: `url(${image})` }}
-              >
-                <span className="g-panel-name">{name}</span>
-                <span className="g-panel-line">{line}</span>
-              </button>
-            ))}
+          <div className="g-panels-runway">
+            <div className="g-panels" ref={panelsRef}>
+              {t.worlds.map(([name, line, image], index) => (
+                <button
+                  type="button"
+                  className={world === index ? "g-panel is-open" : "g-panel"}
+                  onMouseEnter={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
+                  onFocus={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
+                  onClick={() => setWorld(index)}
+                  aria-expanded={world === index}
+                  key={name}
+                  style={{ backgroundImage: `url(${image})` }}
+                >
+                  <span className="g-panel-name">{name}</span>
+                  <span className="g-panel-line">{line}</span>
+                </button>
+              ))}
+            </div>
           </div>
           <div className="g-works">
             <span>{t.worksWith}</span>
