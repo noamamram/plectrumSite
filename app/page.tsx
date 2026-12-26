@@ -136,6 +136,13 @@ const content = {
 export default function Home() {
   const { language } = useLanguage();
   const t = language === "he" ? content.he : content.en;
+  // Same wording, split only for styling: the first two words of the title and the first sentence of the intro.
+  const titleWords = t.title.split(" ");
+  const titleLead = titleWords.slice(0, 2).join(" ");
+  const titleRest = titleWords.slice(2).join(" ");
+  const sentenceEnd = t.subtitle.indexOf(". ") + 1;
+  const subtitleLead = t.subtitle.slice(0, sentenceEnd);
+  const subtitleRest = t.subtitle.slice(sentenceEnd + 1);
 
   return (
     <SiteShell>
@@ -143,8 +150,12 @@ export default function Home() {
         <div className="hero-fabric" aria-hidden="true" />
         <div className="hero-products-visual" aria-hidden="true" />
         <div className="hero-copy">
-          <h1>{t.title}</h1>
-          <p className="hero-subtitle">{t.subtitle}</p>
+          <h1>
+            <span className="hero-title-accent">{titleLead}</span> {titleRest}
+          </h1>
+          <p className="hero-subtitle">
+            <span className="hero-subtitle-lead">{subtitleLead}</span> {subtitleRest}
+          </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/technology">
               {t.explore}<span aria-hidden="true">→</span>
