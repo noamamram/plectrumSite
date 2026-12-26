@@ -30,17 +30,15 @@ const copy = {
       ["Esports", false],
     ] as [string, boolean][],
     soon: "Soon",
-    badge: "Early-access reservations now open",
     kicker: "Haptic wearables for gaming and XR",
     title: ["Feel the Game."],
-    intro:
-      "Games already look and sound real. Plectrum adds the sense they were missing: touch. A haptic shirt and haptic gloves let you feel every explosion, every hit and every hand on your shoulder, right where it happens.",
-    reserve: "Reserve for $50",
+    intro: [
+      "Plectrum adds the missing dimension to games. You hear, you see, and now you feel too.",
+      "A haptic shirt and glove that let you feel the game and find your way in space through the sense of touch.",
+      "A gust of wind, raindrops, gunfire, collisions and explosions: you feel it all, at full strength and in the right place.",
+    ],
     how: "See how it works",
-    refundNote: "Fully refunded if we do not go into production",
     stats: [
-      ["24", "Haptic points in the shirt"],
-      ["24 + 24", "Haptic points in the gloves, 24 in each"],
       ["Real time", "Touch in sync with the game"],
       ["Unity SDK", "Android · Windows · XR"],
     ],
@@ -52,7 +50,7 @@ const copy = {
     ],
     compareHead: ["Controller rumble", "Plectrum"],
     compare: [
-      ["One motor, in your hands", "24 haptic points in the shirt, 24 in each glove"],
+      ["One motor, in your hands", "Touch across your upper body and both hands"],
       ["The same buzz for everything", "From an ant's footstep to an explosion"],
       ["You feel that something happened", "You feel what happened, and where"],
     ],
@@ -62,16 +60,12 @@ const copy = {
     products: [
       {
         name: "Plectrum Haptic Shirt",
-        count: "24",
-        unit: "haptic points",
         body: "Feel the game on your upper body: explosions and hits, recoil, a heartbeat, wind and rain, and a teammate's hand on your shoulder.",
         image: "/gaming/shirt.webp",
         alt: "The Plectrum haptic shirt with its haptic points glowing",
       },
       {
         name: "Plectrum Haptic Gloves",
-        count: "24",
-        unit: "haptic points in each glove",
         body: "Feel what your hands touch: the texture of an object, the grip of a weapon, a friend's high five. Built for hand tracking, with no controller in your hands.",
         image: "/gaming/gloves.webp",
         alt: "A pair of Plectrum haptic gloves, hands free, making a pinch gesture",
@@ -80,9 +74,9 @@ const copy = {
     touchLabel: "Continuity and depth",
     touchTitle: ["From an Ant on Your Arm", "to an Explosion in Your Chest."],
     touchBody:
-      "Real touch is not just on or off. Plectrum moves touch smoothly from point to point, so it can travel across your skin, and changes its depth, from the faintest tickle to a blast that shakes you.",
+      "Real touch is not just on or off. Plectrum moves touch continuously from point to point, so it can travel across your body and change its character to match what is happening in the game.",
     touchHint: "Pick a sensation",
-    touchCaption: "Shirt · 24 haptic points",
+    touchCaption: "Shirt",
     depthLabel: "Depth",
     depthLevels: ["Faint", "Light", "Medium", "Strong", "Full force"],
     sensations: {
@@ -101,8 +95,10 @@ const copy = {
     worldsHint: "Switch to step in",
     playLabel: "Made for play",
     playTitle: ["Every Kind of Game.", "Every Kind of Touch."],
-    playBody:
-      "Action and shooters are where it hits hardest: explosions, hits, the team beside you. But touch lives in the small moments too: wind, rain, a heartbeat, a dark presence behind you, a character's hand in yours.",
+    playBody: [
+      "In action games and shooters, Plectrum comes through at full force.",
+      "Hits from gunfire, collisions with objects and shockwaves from explosions, but not only that. You also feel the small moments, like rain, a gust of wind, a tap on the shoulder and much more.",
+    ],
     worlds: [
       ["Action", "Explosions, hits and recoil", "/gaming/world-action.webp"],
       ["Horror", "Your heart pounding, something behind you", "/gaming/world-horror.webp"],
@@ -146,14 +142,14 @@ const copy = {
     faq: [
       ["What do I get for $50?", "An early-access spot: first access before public sales, priority shipping from the first production batch, and an invitation to share feedback during development."],
       ["Can I get my $50 back?", "Yes. If Plectrum does not go into production of the gaming wearables, your $50 is refunded in full."],
-      ["Which wearables are there?", "Two: the Plectrum haptic shirt, with 24 haptic points, and Plectrum haptic gloves, with 24 haptic points in each glove. Use either one, or both together."],
+      ["Which wearables are there?", "Two: the Plectrum haptic shirt and Plectrum haptic gloves. Use either one, or both together."],
       ["How is this different from controller vibration?", "A controller vibrates the same way for everything, and only in your hands. Plectrum spreads touch across your upper body and your hands, moves it smoothly between points and changes its depth, so you feel what happened and where."],
       ["When will it ship?", "A launch date has not been announced yet. Reservers will be the first to hear about timing."],
       ["Which platforms are supported?", "Plectrum's SDK supports Android, Windows and XR environments, with development environments for Unity. Supported games will be announced as development progresses."],
     ],
     finalTitle: ["Once You Feel It,", "There's No Going Back."],
     finalBody: "First access, first-batch priority, and a $50 reservation refunded in full if we do not go into production.",
-    floating: "Reserve for $50",
+    devNote: "The products are nearing the end of development, ahead of the transition to manufacturing.",
   },
   he: {
     marketsLabel: "שווקים נוספים",
@@ -165,29 +161,27 @@ const copy = {
       ["ספורט אלקטרוני", false],
     ] as [string, boolean][],
     soon: "בקרוב",
-    badge: "ההרשמה לגישה מוקדמת פתוחה",
     kicker: "לבישים הפטיים לגיימינג ול־XR",
     title: ["להרגיש את המשחק."],
-    intro:
-      "משחקים כבר נראים ונשמעים אמיתיים. פלקטרום מוסיפה את החוש שהיה חסר להם: מגע. חולצה הפטית וכפפות הפטיות שמאפשרות להרגיש כל פיצוץ, כל פגיעה וכל יד על הכתף, בדיוק במקום שבו זה קורה.",
-    reserve: "שריון ב־$50",
+    intro: [
+      "פלקטרום מוסיפה את הממד החסר במשחקים. שומעים, רואים ומעכשיו גם מרגישים.",
+      "חולצה וכפפה הפטיים שמאפשרים להרגיש ולהתמצא במרחב על בסיס חוש המגע.",
+      "משב רוח, טיפות גשם, יריות או התנגשויות ופיצוצים - מרגישים את הכול בעוצמה ובמיקום.",
+    ],
     how: "איך זה עובד",
-    refundNote: "החזר מלא אם לא נעבור לייצור",
     stats: [
-      ["24", "נקודות רטט בחולצה"],
-      ["24 + 24", "נקודות רטט בכפפות, 24 בכל כפפה"],
       ["Real time", "מגע בסנכרון עם המשחק"],
       ["Unity SDK", "Android · Windows · XR"],
     ],
     storyLabel: "החוש החסר",
     storyTitle: ["למשחקים יש מראה וצליל.", "עכשיו יש להם גם מגע."],
     storyBody: [
-      "במשך שנים, מגע במשחקים היה רטט בשלט: אותו זמזום לפיצוץ, לטיפת גשם או ליד של חבר, ורק בכפות הידיים. פלקטרום מכניסה למשחק מגע אמיתי: מדויק, ממוקם ורב־שכבתי, בפלג הגוף העליון ובידיים.",
-      "טכנולוגיית המגע של פלקטרום נבנתה לעולמות הוולנס, שבהם מגע חייב להיות מדויק, עדין ואמין. בגיימינג הדיוק הזה הוא יתרון עצום: הוא הופך משחק שצופים בו למשחק שנמצאים בתוכו. מי שהרגיש את זה פעם, לא חוזר אחורה.",
+      "במשך שנים, מגע במשחקים היה רטט בשלט: אותו זמזום לפיצוץ, לטיפת גשם או ליד של חבר, ורק בכפות הידיים. פלקטרום מכניסה למשחק מגע אמיתי: מדויק, ממוקד ורב־שכבתי, בפלג הגוף העליון ובידיים.",
+      "טכנולוגיית המגע של פלקטרום נבנתה לעולמות הוולנס, שבהם מגע חייב להיות מדויק, עדין ואמין. בגיימינג הדיוק הזה הוא יתרון עצום: הוא הופך משחק שצופים בו למשחק שמרגישים אותו. מי שהרגיש את זה פעם, לא חוזר אחורה.",
     ],
     compareHead: ["רטט בשלט", "פלקטרום"],
     compare: [
-      ["מנוע אחד, בכפות הידיים", "24 נקודות רטט בחולצה, 24 בכל כפפה"],
+      ["מנוע אחד, בכפות הידיים", "מגע בפלג הגוף העליון ובשתי הידיים"],
       ["אותו זמזום לכל דבר", "מצעד של נמלה ועד פיצוץ"],
       ["מרגישים שמשהו קרה", "מרגישים מה קרה, ואיפה"],
     ],
@@ -197,27 +191,23 @@ const copy = {
     products: [
       {
         name: "החולצה ההפטית של פלקטרום",
-        count: "24",
-        unit: "נקודות רטט",
         body: "להרגיש את המשחק בפלג הגוף העליון: פיצוצים ופגיעות, רתע, דפיקות לב, רוח וגשם, ויד של חבר לקבוצה על הכתף.",
         image: "/gaming/shirt.webp",
         alt: "החולצה ההפטית של פלקטרום עם נקודות הרטט מוארות",
       },
       {
         name: "הכפפות ההפטיות של פלקטרום",
-        count: "24",
-        unit: "נקודות רטט בכל כפפה",
         body: "להרגיש את מה שהידיים נוגעות בו: המרקם של חפץ, האחיזה בנשק, כיף מחבר. נבנו למעקב ידיים, בלי שלט ביד.",
         image: "/gaming/gloves.webp",
         alt: "זוג כפפות הפטיות של פלקטרום, ידיים חופשיות בתנועת צביטה",
       },
     ],
     touchLabel: "רציפות ועומק",
-    touchTitle: ["מנמלה שהולכת על היד", "ועד פיצוץ שמרעיד את החזה."],
+    touchTitle: ["מנמלה שמטיילת על היד", "ועד לתחושת הדף מפיצוץ."],
     touchBody:
-      "מגע אמיתי הוא לא רק דולק או כבוי. פלקטרום מעבירה את המגע ברצף מנקודה לנקודה, כך שהוא יכול לנוע על העור, ומשנה את העומק שלו, מהדגדוג העדין ביותר ועד הדף שמטלטל אתכם.",
+      "מגע אמיתי הוא לא רק דולק או כבוי. פלקטרום מעבירה את המגע ברצף מנקודה לנקודה, כך שהוא יכול לנוע על הגוף ולשנות את האופי שלו בהתאם למה שמתרחש במשחק.",
     touchHint: "בחרו תחושה",
-    touchCaption: "חולצה · 24 נקודות רטט",
+    touchCaption: "חולצה",
     depthLabel: "עומק",
     depthLevels: ["עדין", "קל", "בינוני", "חזק", "מלוא העוצמה"],
     sensations: {
@@ -235,9 +225,11 @@ const copy = {
     worldsTo: "המשחק שלכם",
     worldsHint: "החליפו כדי להיכנס",
     playLabel: "נבנה למשחק",
-    playTitle: ["כל סוג של משחק.", "כל סוג של מגע."],
-    playBody:
-      "במשחקי אקשן ויריות זה מכה הכי חזק: פיצוצים, פגיעות, הצוות שלצדכם. אבל מגע חי גם ברגעים הקטנים: רוח, גשם, דפיקות לב, נוכחות אפלה מאחוריכם, יד של דמות שאוחזת בידכם.",
+    playTitle: ["כל סוג של משחק."],
+    playBody: [
+      "במשחקי אקשן ויריות פלקטרום באה לידי ביטוי במלוא העוצמה.",
+      "פגיעות מיריות, התנגשויות בחפצים ותחושות הדף מפיצוצים, אבל לא רק. גם תחושות ברגעים קטנים כמו גשם, משב רוח, טפיחה על הכתף ועוד הרבה יותר.",
+    ],
     worlds: [
       ["אקשן", "פיצוצים, פגיעות ורתע", "/gaming/world-action.webp"],
       ["אימה", "דפיקות לב, ומשהו מאחוריכם", "/gaming/world-horror.webp"],
@@ -281,14 +273,14 @@ const copy = {
     faq: [
       ["מה מקבלים תמורת $50?", "מקום בגישה המוקדמת: גישה ראשונה לפני המכירה לציבור, עדיפות במשלוח מסבב הייצור הראשון והזמנה לשתף משוב במהלך הפיתוח."],
       ["אפשר לקבל את ה־$50 בחזרה?", "כן. אם פלקטרום לא תעבור לייצור של הלבישים לגיימינג, ה־$50 יוחזרו במלואם."],
-      ["אילו לבישים יש?", "שניים: החולצה ההפטית של פלקטרום, עם 24 נקודות רטט, והכפפות ההפטיות של פלקטרום, עם 24 נקודות רטט בכל כפפה. אפשר להשתמש באחד מהם, או בשניהם יחד."],
+      ["אילו לבישים יש?", "שניים: החולצה ההפטית של פלקטרום והכפפות ההפטיות של פלקטרום. אפשר להשתמש באחד מהם, או בשניהם יחד."],
       ["במה זה שונה מהרטט של השלט?", "שלט רוטט באותה צורה לכל דבר, ורק בידיים. פלקטרום פורשת את המגע על פלג הגוף העליון ועל הידיים, מעבירה אותו ברצף בין נקודות ומשנה את העומק שלו, כך שמרגישים מה קרה ואיפה."],
       ["מתי זה יישלח?", "מועד השקה עדיין לא פורסם. המשריינים יהיו הראשונים לשמוע על לוחות הזמנים."],
       ["באילו פלטפורמות זה נתמך?", "ה־SDK של פלקטרום תומך בסביבות Android, Windows ו־XR, וכולל סביבות פיתוח ל־Unity. משחקים נתמכים יפורסמו עם התקדמות הפיתוח."],
     ],
     finalTitle: ["מי שהרגיש פעם,", "לא חוזר אחורה."],
     finalBody: "גישה ראשונה, עדיפות בסבב הראשון ושריון של $50 בהחזר מלא אם לא נעבור לייצור.",
-    floating: "שריון ב־$50",
+    devNote: "המוצרים לקראת סוף פיתוח ולפני מעבר לייצור.",
   },
 };
 
@@ -442,10 +434,6 @@ function Arrow() {
 export default function GamingPage() {
   const { language } = useLanguage();
   const t = language === "he" ? copy.he : copy.en;
-  const heroRef = useRef<HTMLElement>(null);
-  const reserveRef = useRef<HTMLElement>(null);
-  const [pastHero, setPastHero] = useState(false);
-  const [atReserve, setAtReserve] = useState(false);
   const [sensation, setSensation] = useState<Sensation>("ant");
   const [autoSensation, setAutoSensation] = useState(true);
   const [inGame, setInGame] = useState(false);
@@ -456,6 +444,18 @@ export default function GamingPage() {
   const panelsRef = useRef<HTMLDivElement>(null);
 
   const progressRef = useRef<HTMLDivElement>(null);
+
+  /** Phones: tapping a world's name scrolls the page so that world's card pins in view. */
+  const goToWorld = (index: number) => {
+    const deck = panelsRef.current;
+    const cards = deck ? (Array.from(deck.children) as HTMLElement[]) : [];
+    if (!deck || cards.length < 2 || !cards[index]) return;
+    const step = cards[0].offsetHeight + (parseFloat(getComputedStyle(cards[1]).marginTop) || 0);
+    const pinnedTop = parseFloat(getComputedStyle(cards[0]).top) || 0;
+    const deckTop = deck.getBoundingClientRect().top + window.scrollY;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: deckTop + index * step - pinnedTop + 2, behavior: smooth ? "smooth" : "auto" });
+  };
 
   /**
    * On phones the worlds are a deck of sticky cards: each one pins under the progress bar and the
@@ -486,7 +486,9 @@ export default function GamingPage() {
         const span = index === last ? linger : step;
         const fill = Math.min(1, Math.max(0, (scrolled - index * step) / span));
         segment.style.setProperty("--fill", fill.toFixed(3));
-        segment.classList.toggle("is-on", (index === 0 || scrolled >= index * step - 1) && (index === last || scrolled < (index + 1) * step));
+        const active = (index === 0 || scrolled >= index * step - 1) && (index === last || scrolled < (index + 1) * step);
+        segment.classList.toggle("is-on", active);
+        segment.setAttribute("aria-current", active ? "true" : "false");
       });
       cards.forEach((card, index) => {
         const cover = index === last ? 0 : Math.min(1, Math.max(0, (scrolled - index * step) / step));
@@ -506,22 +508,6 @@ export default function GamingPage() {
     };
   }, [language]);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const heroObserver = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting), {
-      rootMargin: "-160px 0px 0px 0px",
-    });
-    const reserveObserver = new IntersectionObserver(([entry]) => setAtReserve(entry.isIntersecting), {
-      threshold: 0.15,
-    });
-    if (heroRef.current) heroObserver.observe(heroRef.current);
-    if (reserveRef.current) reserveObserver.observe(reserveRef.current);
-    return () => {
-      heroObserver.disconnect();
-      reserveObserver.disconnect();
-    };
-  }, []);
 
   useEffect(() => {
     if (!autoSwitch || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -563,14 +549,13 @@ export default function GamingPage() {
     setSensation(key);
   };
 
-  const showFloating = pastHero && !atReserve;
   const depth = sensationDepth[sensation];
 
   return (
     <SiteShell>
       <div className="g-page">
         {/* ---------- HERO ---------- */}
-        <section className="g-hero" ref={heroRef}>
+        <section className="g-hero">
           <div className="g-hero-media" aria-hidden="true" />
           <div className="g-hero-copy">
             <div className="g-hero-top">
@@ -597,16 +582,13 @@ export default function GamingPage() {
                   </ul>
                 )}
               </div>
-              <p className="g-badge"><i aria-hidden="true" />{t.badge}</p>
             </div>
             <p className="g-kicker">{t.kicker}</p>
             <h1><Lines lines={t.title} /></h1>
-            <p className="g-hero-intro">{t.intro}</p>
+            <p className="g-hero-intro"><Lines lines={t.intro} /></p>
             <div className="g-hero-actions">
-              <a className="g-btn g-btn-primary" href={RESERVE_URL}>{t.reserve}<Arrow /></a>
               <a className="g-btn g-btn-ghost" href="#story">{t.how}</a>
             </div>
-            <p className="g-hero-note">{t.refundNote}</p>
           </div>
           <div className="g-hero-stats">
             {t.stats.map(([value, label]) => (
@@ -656,7 +638,6 @@ export default function GamingPage() {
                 </figure>
                 <div className="g-product-copy">
                   <h3>{product.name}</h3>
-                  <p className="g-product-count"><strong>{product.count}</strong><span>{product.unit}</span></p>
                   <p>{product.body}</p>
                 </div>
               </article>
@@ -731,15 +712,15 @@ export default function GamingPage() {
           <div className="g-play-head">
             <p className="g-dot-label">{t.playLabel}</p>
             <h2><Lines lines={t.playTitle} /></h2>
-            <p>{t.playBody}</p>
+            <p><Lines lines={t.playBody} /></p>
           </div>
           <div className="g-panels-runway">
-            <div className="g-panels-progress" ref={progressRef} aria-hidden="true">
-              {t.worlds.map(([name]) => (
-                <span key={name}>
+            <div className="g-panels-progress" ref={progressRef} role="group" aria-label={t.playLabel}>
+              {t.worlds.map(([name], index) => (
+                <button type="button" key={name} onClick={() => goToWorld(index)}>
                   <b>{name}</b>
-                  <i />
-                </span>
+                  <i aria-hidden="true" />
+                </button>
               ))}
             </div>
             <div className="g-panels" ref={panelsRef}>
@@ -749,7 +730,7 @@ export default function GamingPage() {
                   className={world === index ? "g-panel is-open" : "g-panel"}
                   onMouseEnter={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
                   onFocus={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
-                  onClick={() => { if (!scrollDrivenWorlds()) setWorld(index); }}
+                  onClick={() => { if (scrollDrivenWorlds()) goToWorld(index); else setWorld(index); }}
                   aria-expanded={world === index}
                   key={name}
                   style={{ backgroundImage: `url(${image})`, "--i": index } as CSSProperties}
@@ -780,7 +761,7 @@ export default function GamingPage() {
         </section>
 
         {/* ---------- RESERVE ---------- */}
-        <section className="g-reserve" id="reserve" ref={reserveRef}>
+        <section className="g-reserve" id="reserve">
           <div className="g-reserve-grid">
             <div className="g-reserve-copy">
               <p className="g-dot-label">{t.reserveLabel}</p>
@@ -853,19 +834,11 @@ export default function GamingPage() {
           <div className="g-final-copy">
             <h2><Lines lines={t.finalTitle} /></h2>
             <p>{t.finalBody}</p>
-            <a className="g-btn g-btn-primary" href={RESERVE_URL}>{t.reserve}<Arrow /></a>
+            <p className="g-dev-note">{t.devNote}</p>
           </div>
         </section>
       </div>
 
-      <a
-        className={showFloating ? "g-floating is-visible" : "g-floating"}
-        href={RESERVE_URL}
-        aria-hidden={!showFloating}
-        tabIndex={showFloating ? 0 : -1}
-      >
-        <i aria-hidden="true" />{t.floating}<Arrow />
-      </a>
     </SiteShell>
   );
 }

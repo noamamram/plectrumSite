@@ -160,10 +160,6 @@ html[dir="rtl"] .g-hero-media {
   gap: 12px;
 }
 
-.g-hero-top .g-badge {
-  margin: 0;
-}
-
 .g-markets {
   position: relative;
   z-index: 5;
@@ -279,35 +275,6 @@ html[dir="rtl"] .g-hero-media {
   max-width: 560px;
 }
 
-.g-badge {
-  width: fit-content;
-  margin: 0 0 20px;
-  padding: 8px 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.g-badge i,
-.g-floating i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cyan-bright);
-  animation: g-blink 1.8s ease-in-out infinite;
-}
-
-@keyframes g-blink {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(88, 215, 255, 0.25); }
-  50% { box-shadow: 0 0 0 7px rgba(88, 215, 255, 0.05); }
-}
-
 .g-kicker {
   margin: 0 0 14px;
   color: rgba(255, 255, 255, 0.7);
@@ -340,12 +307,6 @@ html[dir="rtl"] .g-hero-media {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.g-hero-note {
-  margin: 14px 0 0;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 13px;
 }
 
 .g-hero-stats {
@@ -947,43 +908,6 @@ html[dir="rtl"] .g-panel:not(.is-open) .g-panel-name {
   line-height: 1.6;
 }
 
-/* ---------- FLOATING CTA ---------- */
-.g-floating {
-  position: fixed;
-  z-index: 60;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  min-height: 56px;
-  padding: 0 24px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  border-radius: 999px;
-  background: var(--cyan);
-  color: var(--blue-deep);
-  font-size: 16px;
-  font-weight: 800;
-  box-shadow: 0 18px 50px rgba(0, 7, 24, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 140%);
-  transition: transform 300ms ease, opacity 300ms ease, background 180ms ease;
-}
-
-.g-floating.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, 0);
-}
-
-.g-floating:hover {
-  background: var(--cyan-bright);
-}
-
-.g-floating i {
-  background: var(--blue-deep);
-}
-
 /* ---------- THE MISSING SENSE ---------- */
 .g-story {
   max-width: calc(var(--g-max) + 2 * var(--g-gutter));
@@ -1110,31 +1034,10 @@ html[dir="rtl"] .g-compare-row span:last-child {
 }
 
 .g-product h3 {
-  margin: 0;
+  margin: 0 0 14px;
   font-size: clamp(22px, 2vw, 28px);
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-
-.g-product-count {
-  margin: 16px 0 14px;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.g-product-count strong {
-  color: var(--cyan-bright);
-  font-size: clamp(52px, 5vw, 72px);
-  line-height: 0.9;
-  font-weight: 300;
-  letter-spacing: -0.04em;
-}
-
-.g-product-count span {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 15px;
-  font-weight: 600;
 }
 
 .g-product-copy > p:last-child {
@@ -1348,8 +1251,6 @@ html[dir="rtl"] .g-compare-row span:last-child {
 
 /* ---------- RESPONSIVE ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .g-badge i,
-  .g-floating i,
   .g-field-ant {
     animation: none;
   }
@@ -1426,10 +1327,6 @@ html[dir="rtl"] .g-compare-row span:last-child {
     transform: none;
   }
 
-  .g-floating {
-    width: calc(100% - 32px);
-    justify-content: center;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1488,7 +1385,7 @@ html[dir="rtl"] .g-compare-row span:last-child {
     background: linear-gradient(180deg, var(--g-ink) 70%, rgba(2, 10, 28, 0));
   }
 
-  .g-panels-progress span {
+  .g-panels-progress button {
     --fill: 0;
     display: grid;
     gap: 7px;
@@ -1505,7 +1402,7 @@ html[dir="rtl"] .g-compare-row span:last-child {
     transition: color 200ms ease;
   }
 
-  .g-panels-progress span.is-on b {
+  .g-panels-progress button.is-on b {
     color: var(--white);
   }
 
@@ -1533,7 +1430,7 @@ html[dir="rtl"] .g-compare-row span:last-child {
     position: sticky;
     top: calc(var(--header-h) + 66px + var(--i) * 8px);
     width: 100%;
-    height: calc(100svh - var(--header-h) - 66px - 120px);
+    height: calc(100svh - var(--header-h) - 66px - 40px);
     min-height: 360px;
     margin: 0;
     padding: 24px;
@@ -1607,4 +1504,31 @@ html[dir="rtl"] .g-compare-row span:last-child {
       url("/gaming/hero.webp") 84% 44px / auto 58% no-repeat,
       var(--g-ink);
   }
+}
+
+/* Hero stats: two figures, sharing the row equally. */
+.g-hero-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.g-hero-stats div:nth-child(-n + 2) {
+  border-bottom: 0;
+}
+
+/* Phones: the world names above the deck are buttons that jump to their card. */
+.g-panels-progress button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* Development-stage note, set like the page's other small print. */
+.g-final-copy p.g-dev-note {
+  margin: 28px auto 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
 }
