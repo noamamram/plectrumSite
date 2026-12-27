@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SiteShell } from "../../components/SiteShell";
 import { useLanguage } from "../../components/LanguageProvider";
+import { IllustrativeNote } from "../../components/IllustrativeNote";
 import "./gaming.css";
 
 /**
@@ -589,6 +590,7 @@ export default function GamingPage() {
             <div className="g-hero-actions">
               <a className="g-btn g-btn-ghost" href="#story">{t.how}</a>
             </div>
+            <IllustrativeNote className="g-note" />
           </div>
           <div className="g-hero-stats">
             {t.stats.map(([value, label]) => (
@@ -643,6 +645,7 @@ export default function GamingPage() {
               </article>
             ))}
           </div>
+          <div className="g-note-row"><IllustrativeNote /></div>
         </section>
 
         {/* ---------- CONTINUITY AND DEPTH (light sheet) ---------- */}
@@ -682,6 +685,7 @@ export default function GamingPage() {
               </div>
             </div>
           </div>
+          <div className="g-note-row g-note-dark"><IllustrativeNote /></div>
         </section>
 
         {/* ---------- ROOM TO GAME (light sheet) ---------- */}
@@ -705,6 +709,7 @@ export default function GamingPage() {
             <img className="g-worlds-game" src="/gaming/game.webp" alt="" width={1024} height={1024} loading="lazy" />
             <figcaption>{inGame ? t.worldsTo : t.worldsFrom}</figcaption>
           </figure>
+          <div className="g-note-row g-note-dark"><IllustrativeNote /></div>
         </section>
 
         {/* ---------- WORLDS GALLERY ---------- */}
@@ -745,6 +750,7 @@ export default function GamingPage() {
             <span>{t.worksWith}</span>
             {t.platforms.map((platform) => <b key={platform}><bdi dir="auto">{platform}</bdi></b>)}
           </div>
+          <div className="g-note-row"><IllustrativeNote /></div>
         </section>
 
         {/* ---------- EASY TO WEAR ---------- */}
@@ -835,6 +841,7 @@ export default function GamingPage() {
             <h2><Lines lines={t.finalTitle} /></h2>
             <p>{t.finalBody}</p>
             <p className="g-dev-note">{t.devNote}</p>
+            <IllustrativeNote className="g-note" />
           </div>
         </section>
       </div>

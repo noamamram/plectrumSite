@@ -1532,3 +1532,52 @@ html[dir="rtl"] .g-compare-row span:last-child {
   color: rgba(255, 255, 255, 0.5);
   font-size: 13px;
 }
+
+/* "Images for illustration only" under every visual, as on the rest of the site. */
+.g-note-row {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+}
+
+.g-hero-copy .g-note {
+  margin-top: 18px;
+}
+
+.g-final-copy .g-note {
+  margin-top: 10px;
+}
+
+.g-note-dark .illustrative-note {
+  color: rgba(7, 29, 67, 0.55);
+}
+
+.g-note-dark .illustrative-note:hover,
+.g-note-dark .illustrative-note:focus-visible {
+  color: rgba(7, 29, 67, 0.85);
+}
+
+/* Hero stats: one line per label so both columns line up on phones too. */
+@media (max-width: 820px) {
+  .g-hero-stats div {
+    padding: 20px 0;
+    padding-inline-end: 12px;
+  }
+
+  .g-hero-stats div + div {
+    padding-inline: 16px 0;
+  }
+
+  .g-hero-stats span {
+    font-size: min(13px, 3.4vw);
+    white-space: nowrap;
+  }
+}
+
+/* In the two-column light sheets, keep the note close to the visual instead of a full grid gap below it. */
+.g-touch > .g-note-row {
+  margin-top: calc(16px - clamp(36px, 6vw, 96px));
+}
+
+.g-worlds > .g-note-row {
+  margin-top: calc(16px - clamp(40px, 6vw, 96px));
+}
