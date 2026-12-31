@@ -59,7 +59,7 @@ export function SiteFooter() {
   const { language } = useLanguage();
   const pathname = usePathname();
   const t = copy[language];
-  const links = ["/", "/technology", "/Applications", "/prototypes", "/company"];
+  const links = ["/", "/technology", "/clinical", "/prototypes", "/company"];
   const showContactCta = pathname !== "/" && pathname !== "/company";
 
   return (
